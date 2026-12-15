@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Oferta detaliczna — Pojedyncze produkty Amazon | BLIK / Przelew</title>
+    <meta name="description"
+        content="Oferta detaliczna Amazon Paletty. Wybierz kategorię, sprawdź pojedyncze produkty i zamów z płatnością BLIK lub przelewem.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/css/intlTelInput.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --card: #1e1e1e;
+            --border: #2b2b2b;
+            --accent: #e8ff00;
+            --status-green: #00e676;
+            --text: #f0f0f0;
+            --muted: #a3a3a3;
+            --container-max: 1220px;
+            --side-pad: 40px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding-left: var(--side-pad);
+            padding-right: var(--side-pad);
+            width: 100%;
+        }
+
+        /* NAV */
+        nav {
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.97);
+            backdrop-filter: blur(8px);
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            z-index: 3100;
+            position: relative;
+            flex-shrink: 0;
+            white-space: nowrap;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .contact-info-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-mini a {
+            font-size: 11px;
+            color: var(--text);
+            white-space: nowrap;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info-mini a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info-mini a span {
+            color: var(--muted);
+            margin-right: 5px;
+            font-weight: 800;
+        }
+
+        .lang-switcher-wrap {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .lang-switcher-wrap .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            transition: all 0.2s;
+        }
+
+        .lang-switcher-wrap .lang-btn:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .lang-switcher-wrap .lang-btn.active {
+            background: var(--card);
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            align-items: center;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .nav-links li {
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a.active-route {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: #000 !important;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-weight: 800 !important;
+            font-size: 12px !important;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.9;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 3100;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s ease-in-out;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-footer {
+            display: none;
+        }
+
+        /* HEADER / CATEGORY DRAWER */
+        .retail-header {
+            padding: 48px 0 34px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .retail-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .pay-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pay-pill {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .retail-title {
+            font-size: clamp(32px, 4.8vw, 56px);
+            font-weight: 900;
+            line-height: 1.06;
+            letter-spacing: -1.2px;
+            margin-bottom: 14px;
+            color: var(--text);
+        }
+
+        .retail-title .hl {
+            color: var(--accent);
+        }
+
+        .retail-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 680px;
+            line-height: 1.65;
+            margin-bottom: 26px;
+        }
+
+        .category-bar {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cat-burger-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 13px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .cat-burger-btn:hover {
+            opacity: 0.9;
+        }
+
+        .three-bars {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+
+        .three-bars span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #000;
+            border-radius: 2px;
+        }
+
+        .cat-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-pill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-pill:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .cat-pill.active {
+            background: rgba(232, 255, 0, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cat-dropdown {
+            display: none;
+            margin-top: 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .cat-dropdown.open {
+            display: grid;
+        }
+
+        .cat-drop-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 14px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+
+        .cat-drop-item:hover,
+        .cat-drop-item.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .active-cat-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .active-cat-heading h2 {
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 900;
+        }
+
+        .items-counter {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background: #141414;
+            overflow: hidden;
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cat-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(13, 13, 13, 0.88);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .pay-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .order-item-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .order-item-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* ORDER FORM SECTION */
+        .order-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 26px;
+            margin-bottom: 16px;
+        }
+
+        .info-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .info-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .native-form {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        .native-form h3 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .native-form input,
+        .native-form select,
+        .native-form textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .native-form input:focus,
+        .native-form select:focus,
+        .native-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .payment-details-box {
+            margin-top: 10px;
+            background: rgba(232, 255, 0, 0.06);
+            border: 1px solid rgba(232, 255, 0, 0.35);
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+
+        .payment-details-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .payment-copy-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .payment-number {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: 0.03em;
+            word-break: break-all;
+        }
+
+        .copy-pay-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .copy-pay-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .payment-hint {
+            font-size: 12px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .delivery-notice {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .delivery-notice span.dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px 24px;
+            border-radius: 6px;
+            border: none;
+            background: var(--accent);
+            color: #000;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            opacity: 0.9;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .iti {
+            width: 100%;
+        }
+
+        .iti__country-list {
+            background-color: var(--card) !important;
+            border: 1px solid var(--border) !important;
+            color: #fff !important;
+        }
+
+        .iti__country:hover,
+        .iti__country.iti__highlight {
+            background-color: var(--border) !important;
+        }
+
+        .iti__search-input {
+            background-color: var(--bg) !important;
+            color: #fff !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+            background: var(--bg);
+        }
+
+        footer .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .footer-legal {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        @media(max-width: 1160px) {
+            :root {
+                --side-pad: 20px;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+            }
+
+            nav .container {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 22px;
+                transition: right 0.35s ease;
+                z-index: 2000;
+                padding: 80px 20px 20px;
+                margin: 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 20px;
+                font-weight: 800;
+                color: var(--text);
+                display: block;
+                text-align: center;
+                width: 100%;
+            }
+
+            .nav-links a.nav-cta {
+                width: auto;
+                min-width: 240px;
+                padding: 12px 24px;
+            }
+
+            .contact-info-mini,
+            .lang-switcher-wrap {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu-footer {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+                margin-top: auto;
+                width: 100%;
+                padding-bottom: 28px;
+            }
+
+            .mobile-langs {
+                display: flex;
+                gap: 14px;
+            }
+
+            .mobile-langs .lang-btn {
+                background: transparent;
+                border: 1px solid var(--border);
+                color: var(--muted);
+                padding: 8px 16px;
+                border-radius: 30px;
+                font-size: 14px;
+                font-weight: 800;
+                cursor: pointer;
+            }
+
+            .mobile-langs .lang-btn.active {
+                background: var(--card);
+                color: var(--text);
+                border-color: var(--accent);
+            }
+
+            .mobile-phones {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .mobile-phones a {
+                color: var(--muted);
+                font-size: 16px;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .mobile-phones span {
+                color: var(--accent);
+                font-weight: 800;
+                margin-right: 8px;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+                background: var(--accent);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+                background: var(--accent);
+            }
+
+            .retail-header {
+                padding-top: 105px;
+            }
+        }
+
+        @media(max-width: 820px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <a href="index.html" class="logo">AMAZON<span>PALETTY</span></a>
+
+                <div class="contact-info-mini">
+                    <a href="tel:+48696526921"><span>PL</span>+48 696 526 921</a>
+                    <a href="tel:+48793521345"><span>RU</span>+48 793 521 345</a>
+                </div>
+
+                <div class="lang-switcher-wrap">
+                    <button type="button" class="lang-btn active" onclick="setLang('pl')">PL</button>
+                    <button type="button" class="lang-btn" onclick="setLang('ru')">RU</button>
+                    <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
+                </div>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html#oferta" class="t-nav" data-pl="OFERTA HURTOWA" data-ru="ОПТОВЫЕ ПАЛЛЕТЫ"
+                        data-en="WHOLESALE OFFER" onclick="closeMenu()">OFERTA HURTOWA</a></li>
+                <li><a href="oferta-detaliczna.html" class="t-nav active-route" data-pl="OFERTA DETALICZNA"
+                        data-ru="РОЗНИЦА" data-en="RETAIL OFFER" onclick="closeMenu()">OFERTA DETALICZNA</a></li>
+                <li><a href="index.html#jak" class="t-nav" data-pl="JAK TO DZIAŁA" data-ru="КАК ЭТО РАБОТАЕТ"
+                        data-en="HOW IT WORKS" onclick="closeMenu()">JAK TO DZIAŁA</a></li>
+                <li><a href="index.html#kontakt" class="t-nav" data-pl="KONTAKT" data-ru="КОНТАКТ" data-en="CONTACT"
+                        onclick="closeMenu()">KONTAKT</a></li>
+                <li><a href="#zamow-detal" class="nav-cta t-nav" data-pl="ZAMÓW" data-ru="ЗАКАЗАТЬ" data-en="ORDER"
+                        onclick="closeMenu()">ZAMÓW</a></li>
+
+                <li class="mobile-menu-footer">
+                    <div class="mobile-langs">
+                        <button type="button" class="lang-btn active" onclick="setLang('pl')">PL</button>
+                        <button type="button" class="lang-btn" onclick="setLang('ru')">RU</button>
+                        <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
+                    </div>
+                    <div class="mobile-phones">
+                        <a href="tel:+48696526921"><span>PL</span>+48 696 526 921</a>
+                        <a href="tel:+48793521345"><span>RU</span>+48 793 521 345</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <header class="retail-header">
+        <div class="container">
+            <div class="retail-top-bar">
+                <a href="index.html" class="back-link t-txt" data-pl="← Wróć do oferty hurtowej"
+                    data-ru="← Вернуться к оптовым паллетам" data-en="← Back to wholesale offer">← Wróć do oferty
+                    hurtowej</a>
+
+                <div class="pay-badges">
+                    <span class="pay-pill">BLIK</span>
+                    <span class="pay-pill t-txt" data-pl="Przelew" data-ru="Банковский перевод"
+                        data-en="Bank transfer">Przelew</span>
+                </div>
+            </div>
+
+            <h1 class="retail-title">
+                <span class="t-txt" data-pl="Oferta" data-ru="Розничное" data-en="Retail">Oferta</span>
+                <span class="hl t-txt" data-pl="detaliczna." data-ru="предложение."
+                    data-en="offer.">detaliczna.</span>
+            </h1>
+
+            <p class="retail-subtitle t-txt"
+                data-pl="Wybierz kategorię z menu poniżej, aby wyświetlić dostępne produkty detaliczne i złożyć zamówienie z płatnością BLIK lub przelewem."
+                data-ru="Выберите категорию в меню ниже, чтобы открыть доступные розничные товары и оформить заказ с оплатой BLIK или переводом."
+                data-en="Choose a category from the menu below to view available retail products and place an order via BLIK or bank transfer.">
+                Wybierz kategorię z menu poniżej, aby wyświetlić dostępne produkty detaliczne i złożyć zamówienie z
+                płatnością BLIK lub przelewem.
+            </p>
+
+            <div class="category-bar">
+                <button type="button" class="cat-burger-btn" onclick="toggleCategoryDrawer()">
+                    <span class="three-bars"><span></span><span></span><span></span></span>
+                    <span class="t-txt" data-pl="Kategorie produktów" data-ru="Категории товаров"
+                        data-en="Product categories">Kategorie produktów</span>
+                </button>
+
+                <div class="cat-pills" id="categoryPills"></div>
+            </div>
+
+            <div class="cat-dropdown" id="categoryDropdown"></div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="active-cat-heading">
+                <h2 id="currentCategoryTitle">Wszystkie kategorie</h2>
+                <span class="items-counter" id="itemsCounter">4 produkty</span>
+            </div>
+
+            <div class="products-grid" id="retailProductsGrid"></div>
+        </div>
+    </section>
+
+    <section class="order-section" id="zamow-detal">
+        <div class="container">
+            <div class="order-grid">
+                <div>
+                    <div class="info-card">
+                        <h3 class="t-txt" data-pl="Metody płatności: BLIK lub przelew"
+                            data-ru="Способы оплаты: BLIK или перевод" data-en="Payment methods: BLIK or bank transfer">
+                            Metody płatności: BLIK lub przelew</h3>
+                        <p class="t-txt"
+                            data-pl="Wybierz interesujący Cię produkt z listy, podaj numer telefonu oraz formę płatności. Skontaktujemy się w celu potwierdzenia wysyłki lub odbioru."
+                            data-ru="Выберите нужный товар из списка, укажите телефон и удобный способ оплаты. Мы свяжемся с вами для подтверждения отправки или самовывоза."
+                            data-en="Select the product you want, enter your phone number and preferred payment method. We will contact you to confirm delivery or pickup.">
+                            Wybierz interesujący Cię produkt z listy, podaj numer telefonu oraz formę płatności.
+                            Skontaktujemy się w celu potwierdzenia wysyłki lub odbioru.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3 class="t-txt" data-pl="Szybki kontakt" data-ru="Быстрая связь" data-en="Quick contact">
+                            Szybki kontakt</h3>
+                        <p style="margin-bottom:8px">🇵🇱 PL: <a href="tel:+48696526921"
+                                style="color:#fff;font-weight:700;text-decoration:none">+48 696 526 921</a></p>
+                        <p style="margin-bottom:10px">🇺🇦/🇷🇺 RU: <a href="tel:+48793521345"
+                                style="color:#fff;font-weight:700;text-decoration:none">+48 793 521 345</a></p>
+                        <p style="font-size:12px;color:var(--muted);">Firma MIKO · NIP: 8911511229</p>
+                    </div>
+                </div>
+
+                <div>
+                    <form id="retailOrderForm" class="native-form">
+                        <h3 class="t-txt" data-pl="Zamówienie detaliczne" data-ru="Оформить розничный заказ"
+                            data-en="Retail order">Zamówienie detaliczne</h3>
+
+                        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"
+                            aria-hidden="true">
+                            <label for="hp_website">Website</label>
+                            <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" name="name" class="t-placeholder" data-pl="Imię" data-ru="Имя"
+                                data-en="Name" placeholder="Imię" required>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="tel" id="f_phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label t-txt" data-pl="Wybrany produkt" data-ru="Выбранный товар"
+                                data-en="Selected product">Wybrany produkt</label>
+                            <select name="pallet" id="retailProductSelect" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label t-txt" data-pl="Metoda płatności" data-ru="Способ оплаты"
+                                data-en="Payment method">Metoda płatności</label>
+                            <select name="payment_method" id="retailPaymentSelect" onchange="updatePaymentInfo()" required>
+                                <option value="BLIK">BLIK</option>
+                                <option value="Przelew" class="t-txt" data-pl="Przelew" data-ru="Банковский перевод"
+                                    data-en="Bank transfer">Przelew</option>
+                            </select>
+
+                            <div class="payment-details-box" id="paymentDetailsBox">
+                                <div class="payment-details-label" id="paymentDetailsLabel">Numer telefonu do płatności BLIK:</div>
+                                <div class="payment-copy-row">
+                                    <span class="payment-number" id="paymentDetailsNumber">696526921</span>
+                                    <button type="button" class="copy-pay-btn" id="copyPaymentBtn" onclick="copyPaymentNumber()">Kopiuj</button>
+                                </div>
+                                <div class="payment-hint" id="paymentDetailsHint">
+                                    Wykonaj przelew na telefon BLIK na powyższy numer, wpisując w tytule swoje imię lub nazwę produktu.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea name="message" rows="3" class="t-placeholder"
+                                data-pl="Adres dostawy lub uwagi do zamówienia"
+                                data-ru="Адрес доставки или комментарий к заказу"
+                                data-en="Delivery address or order notes"
+                                placeholder="Adres dostawy lub uwagi do zamówienia"></textarea>
+                        </div>
+
+                        <div class="delivery-notice">
+                            <span class="dot"></span>
+                            <span class="t-txt"
+                                data-pl="Zamówienie zostanie zrealizowane i wysłane w ciągu 2 dni"
+                                data-ru="Заказ будет обработан и отправлен в течение 2 дней"
+                                data-en="The order will be processed and shipped within 2 days">
+                                Zamówienie zostanie zrealizowane i wysłane w ciągu 2 dni
+                            </span>
+                        </div>
+
+                        <button type="submit" id="retailSubmitBtn" class="btn-submit t-txt" data-pl="Wyślij zamówienie"
+                            data-ru="Отправить заказ" data-en="Submit order">Wyślij zamówienie</button>
+
+                        <div id="retailFormResult"
+                            style="margin-top: 15px; font-size: 13px; text-align: center; font-weight: 700;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="index.html" class="logo">AMAZON<span>PALETTY</span></a>
+            <div class="footer-legal">Firma MIKO · NIP: 8911511229</div>
+            <div class="t-txt" data-ru="Опт и розница паллет Amazon — Польша"
+                data-pl="Hurt i detal palet Amazon — Polska" data-en="Wholesale and retail Amazon pallets — Poland">
+                Hurt i detal palet Amazon — Polska</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/intlTelInput.min.js"></script>
+
+    <script>
+        const RETAIL_CATEGORIES = [
+            {
+                id: 'all',
+                name: { pl: 'Wszystkie', ru: 'Все товары', en: 'All items' }
+            },
+            {
+                id: 'cosmetics',
+                name: { pl: 'Kosmetyki i higiena', ru: 'Косметика и гигиена', en: 'Cosmetics & Hygiene' }
+            },
+            {
+                id: 'home',
+                name: { pl: 'Dom i biuro', ru: 'Дом и офис', en: 'Home & Office' }
+            },
+            {
+                id: 'collectibles',
+                name: { pl: 'Kolekcjonerskie i hobby', ru: 'Коллекционное и хобби', en: 'Collectibles & Hobby' }
+            }
+        ];
+
+        const RETAIL_PRODUCTS = [
+            {
+                id: 'kerastase-250',
+                category: 'cosmetics',
+                price: '93 zł',
+                image: 'images/kerastase.jpg',
+                fallbackImage: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=700',
+                title: {
+                    pl: 'Kérastase Specifique Bain Vital Dermo-Calm 250ml',
+                    ru: 'Kérastase Specifique Bain Vital Dermo-Calm 250ml',
+                    en: 'Kérastase Specifique Bain Vital Dermo-Calm 250ml'
+                },
+                desc: {
+                    pl: 'Szampon do wrażliwej skóry głowy (250 ml).',
+                    ru: 'Шампунь для чувствительной кожи головы (250 мл).',
+                    en: 'Cleansing Soothing Shampoo for sensitive scalp (250ml).'
+                }
+            },
+            {
+                id: 'kill-bill-swords',
+                category: 'collectibles',
+                price: '275 zł',
+                image: 'images/killbill.jpg',
+                fallbackImage: 'https://images.unsplash.com/photo-1589254065878-42c9da997008?w=700',
+                title: {
+                    pl: 'Kolekcjonerski zestaw replik mieczy z filmu „Kill Bill”',
+                    ru: 'Коллекционный набор реплик мечей из фильма «Убить Билла»',
+                    en: 'Replica Samurai Sword Set „Kill Bill”'
+                },
+                desc: {
+                    pl: 'Kolekcjonerski zestaw replik mieczy samurajskich z filmu „Kill Bill”.',
+                    ru: 'Коллекционный набор реплик самурайских мечей из фильма «Убить Билла».',
+                    en: 'Collectible samurai sword replica set inspired by „Kill Bill”.'
+                }
+            },
+            {
+                id: 'tena-lady-6x16',
+                category: 'cosmetics',
+                price: '75 zł',
+                image: 'images/tena.jpg',
+                fallbackImage: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=700',
+                title: {
+                    pl: 'Tena lady slim extra plus (6 x 16szt)',
+                    ru: 'Tena lady slim extra plus (6 x 16 шт.)',
+                    en: 'Tena lady slim extra plus (6 x 16pcs)'
+                },
+                desc: {
+                    pl: 'Wkładki urologiczne Tena lady slim extra plus, opakowanie zbiorcze 6 x 16 szt.',
+                    ru: 'Прокладки урологические Tena lady slim extra plus, упаковка 6 x 16 шт.',
+                    en: 'Incontinence Pads Tena lady slim extra plus, multipack 6 x 16 pcs.'
+                }
+            },
+            {
+                id: 'cutie-cube-bee',
+                category: 'home',
+                price: '70 zł',
+                image: 'images/cutie-cube.jpg',
+                fallbackImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=700',
+                title: {
+                    pl: 'Cutie cube 6 szt. — Organizer Pszczoła',
+                    ru: 'Cutie cube 6 шт. — Бокс-органайзер «Пчёлка»',
+                    en: 'Cutie cube 6 pcs — Stackable Desk Storage Box Bee'
+                },
+                desc: {
+                    pl: 'Modułowe pudełko na biurko organizer Pszczoła (zestaw 6 szt.).',
+                    ru: 'Модульный настольный бокс-органайзер «Пчёлка» (набор 6 шт.).',
+                    en: 'Modular stackable desk storage box organizer Bee (set of 6 pcs).'
+                }
+            }
+        ];
+
+        let currentLang = localStorage.getItem('site_lang') || 'pl';
+        let activeCategory = 'all';
+
+        const navLinks = document.getElementById('nav-links');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+            document.querySelector('.hamburger').classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMenu() {
+            navLinks.classList.remove('active');
+            document.querySelector('.hamburger').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function toggleCategoryDrawer() {
+            document.getElementById('categoryDropdown').classList.toggle('open');
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            document.getElementById('categoryDropdown').classList.remove('open');
+            renderCategories();
+            renderProducts();
+        }
+
+        function getCategoryName(catId, lang) {
+            const found = RETAIL_CATEGORIES.find(c => c.id === catId);
+            return found ? (found.name[lang] || found.name.pl) : '';
+        }
+
+        function renderCategories() {
+            const pillsWrap = document.getElementById('categoryPills');
+            const dropWrap = document.getElementById('categoryDropdown');
+
+            pillsWrap.innerHTML = RETAIL_CATEGORIES.map(cat => {
+                const count = cat.id === 'all'
+                    ? RETAIL_PRODUCTS.length
+                    : RETAIL_PRODUCTS.filter(p => p.category === cat.id).length;
+                const activeClass = cat.id === activeCategory ? 'active' : '';
+                return `<button type="button" class="cat-pill ${activeClass}" onclick="selectCategory('${cat.id}')">${cat.name[currentLang] || cat.name.pl} (${count})</button>`;
+            }).join('');
+
+            dropWrap.innerHTML = RETAIL_CATEGORIES.map(cat => {
+                const count = cat.id === 'all'
+                    ? RETAIL_PRODUCTS.length
+                    : RETAIL_PRODUCTS.filter(p => p.category === cat.id).length;
+                const activeClass = cat.id === activeCategory ? 'active' : '';
+                return `<button type="button" class="cat-drop-item ${activeClass}" onclick="selectCategory('${cat.id}')"><span>${cat.name[currentLang] || cat.name.pl}</span><span>${count}</span></button>`;
+            }).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('retailProductsGrid');
+            const heading = document.getElementById('currentCategoryTitle');
+            const counter = document.getElementById('itemsCounter');
+
+            const filtered = activeCategory === 'all'
+                ? RETAIL_PRODUCTS
+                : RETAIL_PRODUCTS.filter(p => p.category === activeCategory);
+
+            heading.textContent = getCategoryName(activeCategory, currentLang);
+
+            const countWord = currentLang === 'ru'
+                ? `Позиций: ${filtered.length}`
+                : (currentLang === 'en' ? `Items: ${filtered.length}` : `Produktów: ${filtered.length}`);
+            counter.textContent = countWord;
+
+            const btnText = currentLang === 'ru'
+                ? 'Заказать этот товар'
+                : (currentLang === 'en' ? 'Order this item' : 'Zamów ten produkt');
+
+            const payLabel = currentLang === 'ru'
+                ? 'BLIK / Перевод'
+                : (currentLang === 'en' ? 'BLIK / Transfer' : 'BLIK / Przelew');
+
+            grid.innerHTML = filtered.map(item => {
+                const title = item.title[currentLang] || item.title.pl;
+                const desc = item.desc[currentLang] || item.desc.pl;
+                const catLabel = getCategoryName(item.category, currentLang);
+                const selectVal = `${item.title.pl} — ${item.price}`;
+
+                return `
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="${item.image}" alt="${title}" onerror="this.onerror=null;this.src='${item.fallbackImage}';">
+                            <span class="cat-badge">${catLabel}</span>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-title">${title}</div>
+                            <div class="product-desc">${desc}</div>
+                            <div class="product-bottom">
+                                <div class="product-price">${item.price}</div>
+                                <span class="pay-tag">${payLabel}</span>
+                            </div>
+                            <button type="button" class="order-item-btn" onclick="chooseRetailProduct('${selectVal.replace(/'/g, "\\'")}')">${btnText}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateProductSelect() {
+            const select = document.getElementById('retailProductSelect');
+            if (!select) return;
+            const currentVal = select.value;
+
+            const placeholder = currentLang === 'ru'
+                ? 'Выберите товар из списка'
+                : (currentLang === 'en' ? 'Select product from list' : 'Wybierz produkt z listy');
+
+            const options = RETAIL_PRODUCTS.map(item => {
+                const title = item.title[currentLang] || item.title.pl;
+                const val = `${item.title.pl} — ${item.price}`;
+                return `<option value="${val}">${title} (${item.price})</option>`;
+            }).join('');
+
+            select.innerHTML = `<option value="" disabled selected>${placeholder}</option>${options}`;
+            if (currentVal) {
+                select.value = currentVal;
+            }
+        }
+
+        function chooseRetailProduct(productValue) {
+            const select = document.getElementById('retailProductSelect');
+            if (select) {
+                select.value = productValue;
+            }
+            const formSection = document.getElementById('zamow-detal');
+            if (formSection) {
+                formSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function updatePaymentInfo() {
+            const select = document.getElementById('retailPaymentSelect');
+            const labelEl = document.getElementById('paymentDetailsLabel');
+            const numEl = document.getElementById('paymentDetailsNumber');
+            const hintEl = document.getElementById('paymentDetailsHint');
+            const copyBtn = document.getElementById('copyPaymentBtn');
+            if (!select || !labelEl || !numEl || !hintEl) return;
+
+            const isBlik = select.value === 'BLIK';
+            const lang = currentLang || 'pl';
+
+            if (copyBtn) {
+                copyBtn.textContent = lang === 'ru' ? 'Скопировать' : (lang === 'en' ? 'Copy' : 'Kopiuj');
+            }
+
+            if (isBlik) {
+                numEl.textContent = '696526921';
+                if (lang === 'ru') {
+                    labelEl.textContent = 'Номер телефона для оплаты BLIK:';
+                    hintEl.textContent = 'Оплатите по этому номеру через перевод BLIK на телефон и укажите в назначении платежа ваше имя или товар.';
+                } else if (lang === 'en') {
+                    labelEl.textContent = 'Phone number for BLIK payment:';
+                    hintEl.textContent = 'Pay to this number via BLIK phone transfer and include your name or item title in the reference.';
+                } else {
+                    labelEl.textContent = 'Numer telefonu do płatności BLIK:';
+                    hintEl.textContent = 'Opłać na ten numer przelewem BLIK na telefon, wpisując w tytule swoje imię lub nazwę produktu.';
+                }
+            } else {
+                numEl.textContent = '88 1140 2004 0000 3702 8217 7644';
+                if (lang === 'ru') {
+                    labelEl.textContent = 'Номер счёта для банковского перевода (Firma MIKO):';
+                    hintEl.textContent = 'Выполните банковский перевод на указанный номер счёта (получатель: Firma MIKO), указав в назначении ваше имя или товар.';
+                } else if (lang === 'en') {
+                    labelEl.textContent = 'Bank account number for transfer (Firma MIKO):';
+                    hintEl.textContent = 'Make a bank transfer to the account number above (recipient: Firma MIKO) with your name or item title in the reference.';
+                } else {
+                    labelEl.textContent = 'Numer konta do przelewu bankowego (Firma MIKO):';
+                    hintEl.textContent = 'Wykonaj przelew bankowy na powyższy numer konta (odbiorca: Firma MIKO), wpisując w tytule swoje imię lub nazwę produktu.';
+                }
+            }
+        }
+
+        function copyPaymentNumber() {
+            const numEl = document.getElementById('paymentDetailsNumber');
+            const copyBtn = document.getElementById('copyPaymentBtn');
+            if (!numEl || !copyBtn) return;
+
+            const rawText = numEl.textContent.replace(/\s+/g, '');
+            navigator.clipboard.writeText(rawText).then(() => {
+                const lang = currentLang || 'pl';
+                copyBtn.textContent = lang === 'ru' ? 'Скопировано!' : (lang === 'en' ? 'Copied!' : 'Skopiowano!');
+                setTimeout(() => updatePaymentInfo(), 1800);
+            }).catch(() => {});
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('site_lang', lang);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const onclickAttr = btn.getAttribute('onclick') || '';
+                if (onclickAttr.includes(`'${lang}'`)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('.t-txt, .t-nav').forEach(el => {
+                const newText = el.getAttribute(`data-${lang}`);
+                if (newText) {
+                    el.textContent = newText;
+                }
+            });
+
+            document.querySelectorAll('.t-placeholder').forEach(el => {
+                const newPlaceholder = el.getAttribute(`data-${lang}`);
+                if (newPlaceholder) {
+                    el.setAttribute('placeholder', newPlaceholder);
+                }
+            });
+
+            renderCategories();
+            renderProducts();
+            populateProductSelect();
+            updatePaymentInfo();
+        }
+
+        const phoneInput = document.querySelector("#f_phone");
+        let iti;
+
+        if (phoneInput) {
+            iti = window.intlTelInput(phoneInput, {
+                initialCountry: "pl",
+                preferredCountries: ["pl", "ua", "de", "lt"],
+                separateDialCode: true,
+                strictMode: true,
+                formatAsYouType: true,
+                utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/utils.js"
+            });
+
+            phoneInput.addEventListener('input', function () {
+                if (typeof window.intlTelInputUtils !== 'undefined') {
+                    const currentIso = iti.getSelectedCountryData().iso2;
+                    const cleanDigits = this.value.replace(/\D/g, '');
+                    this.value = window.intlTelInputUtils.formatNumber(
+                        cleanDigits,
+                        currentIso,
+                        window.intlTelInputUtils.numberFormat.NATIONAL
+                    );
+                }
+            });
+        }
+
+        const retailOrderForm = document.getElementById('retailOrderForm');
+        const retailFormResult = document.getElementById('retailFormResult');
+        const retailSubmitBtn = document.getElementById('retailSubmitBtn');
+        const formRenderedAt = Date.now();
+        let lastSubmitAt = 0;
+
+        const LEAD_ENDPOINT = '/api/lead';
+        const CLIENT_EMAIL = 'Ermermerm09@gmail.com';
+
+        if (retailOrderForm) {
+            retailOrderForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const lang = currentLang || 'pl';
+                const now = Date.now();
+
+                if (now - lastSubmitAt < 15000) {
+                    retailFormResult.style.color = "#ff4d4d";
+                    retailFormResult.textContent = lang === 'ru'
+                        ? "Подождите несколько секунд перед повторной отправкой."
+                        : (lang === 'en' ? "Please wait a few seconds before sending again." : "Odczekaj kilka sekund przed ponownym wysłaniem.");
+                    return;
+                }
+
+                const formData = new FormData(retailOrderForm);
+                const honeypot = String(formData.get('website') || '').trim();
+
+                if (honeypot) {
+                    lastSubmitAt = now;
+                    retailFormResult.style.color = "var(--status-green)";
+                    retailFormResult.textContent = lang === 'ru'
+                        ? "Спасибо! Заявка отправлена."
+                        : (lang === 'en' ? "Thank you! Order sent." : "Dziękujemy! Zamówienie zostało wysłane.");
+                    retailOrderForm.reset();
+                    return;
+                }
+
+                if (typeof iti !== 'undefined' && !iti.isValidNumber()) {
+                    retailFormResult.style.color = "#ff4d4d";
+                    retailFormResult.textContent = lang === 'ru'
+                        ? "Неверный номер телефона"
+                        : (lang === 'en' ? "Invalid phone number" : "Nieprawidłowy numer telefonu");
+                    return;
+                }
+
+                retailSubmitBtn.disabled = true;
+                retailFormResult.style.color = "var(--text)";
+                retailFormResult.textContent = lang === 'ru'
+                    ? "Отправка..."
+                    : (lang === 'en' ? "Sending..." : "Wysyłanie...");
+
+                const phone = (typeof iti !== 'undefined') ? iti.getNumber() : formData.get('phone');
+                const name = (formData.get('name') || '').trim();
+                const pallet = formData.get('pallet') || 'Nie wybrano';
+                const paymentMethod = formData.get('payment_method') || 'BLIK';
+                const message = (formData.get('message') || '').trim() || 'Brak / Нет';
+                const elapsedMs = now - formRenderedAt;
+
+                try {
+                    const tgResponse = await fetch(LEAD_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name,
+                            phone,
+                            pallet,
+                            paymentMethod,
+                            orderType: 'oferta_detaliczna',
+                            message,
+                            lang,
+                            website: honeypot,
+                            elapsedMs
+                        })
+                    });
+
+                    const tgData = await tgResponse.json().catch(() => ({}));
+                    if (!tgResponse.ok || !tgData.ok) {
+                        throw new Error(tgData.error || "Telegram proxy error");
+                    }
+
+                    lastSubmitAt = Date.now();
+
+                    fetch(`https://formsubmit.co/ajax/${CLIENT_EMAIL}`, {
+                        method: "POST",
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: "Oferta detaliczna - PaletyMix",
+                            Imię: name,
+                            Telefon: phone,
+                            Produkt: pallet,
+                            Płatność: paymentMethod,
+                            Wiadomość: message
+                        })
+                    }).catch(() => {});
+
+                    retailFormResult.style.color = "var(--status-green)";
+                    retailFormResult.textContent = lang === 'ru'
+                        ? "Спасибо! Заявка отправлена."
+                        : (lang === 'en' ? "Thank you! Order sent." : "Dziękujemy! Zamówienie zostało wysłane.");
+                    retailOrderForm.reset();
+                    populateProductSelect();
+                    updatePaymentInfo();
+                } catch (error) {
+                    console.error(error);
+                    retailFormResult.style.color = "#ff4d4d";
+                    retailFormResult.textContent = lang === 'ru'
+                        ? "Ошибка отправки. Попробуйте ещё раз."
+                        : (lang === 'en' ? "Send error. Please try again." : "Błąd wysyłania. Spróbuj ponownie.");
+                } finally {
+                    retailSubmitBtn.disabled = false;
+                }
+            });
+        }
+
+        setLang(currentLang);
+    </script>
+</body>
+
+</html>
