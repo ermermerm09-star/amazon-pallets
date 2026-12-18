@@ -24,6 +24,7 @@
             --accent: #e8ff00;
             --accent2: #ff6b35;
             --status-green: #00e676;
+            --green: #00e676;
             --text: #f0f0f0;
             --muted: #a3a3a3;
             --container-max: 1220px;
@@ -389,36 +390,113 @@
             flex-shrink: 0;
         }
 
-        .proof-ticker {
+        /* STATS STRIP */
+        .stats-strip {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--surface);
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 140px;
+            padding: 24px 20px;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-val {
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+        }
+
+        /* PROOF TICKER (seamless infinite loop) */
+        .proof-bar {
+            background: #111;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            height: 36px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-top: 22px;
-            padding: 10px 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
+        }
+
+        .proof-inner {
+            display: flex;
+            width: max-content;
+            animation: proof-marquee 26s linear infinite;
+            will-change: transform;
+        }
+
+        .proof-bar:hover .proof-inner {
+            animation-play-state: paused;
+        }
+
+        .proof-track {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            padding-right: 60px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        @keyframes proof-marquee {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        .proof-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-size: 12px;
             color: var(--muted);
         }
 
-        .proof-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--status-green);
-            flex-shrink: 0;
-            animation: proof-pulse 2s infinite;
-        }
-
-        @keyframes proof-pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-
-        .proof-text strong {
+        .proof-item strong {
             color: var(--text);
             font-weight: 700;
+        }
+
+        .proof-item .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse-dot 2s ease infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.7);
+            }
         }
 
         /* SECTIONS */
@@ -714,6 +792,28 @@
             section { padding: 64px 0; }
         }
 
+        @media(max-width: 700px) {
+            .stats-strip {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .stat-item {
+                padding: 20px 14px;
+                min-width: 0;
+                text-align: center;
+                border-right: 1px solid var(--border);
+                border-bottom: 1px solid var(--border);
+            }
+            .stat-item:nth-child(even) {
+                border-right: none;
+            }
+            .stat-item:last-child {
+                grid-column: span 2;
+                border-bottom: none;
+                border-right: none;
+            }
+        }
+
         @media(max-width: 820px) {
             .hero-inner { grid-template-columns: 1fr; gap: 36px; }
             .contact-box { grid-template-columns: 1fr; padding: 24px; }
@@ -802,11 +902,6 @@
                         <a href="#oferta" class="btn-secondary t-txt" data-pl="Zobacz kategorie"
                             data-ru="Смотреть категории" data-en="View categories">Zobacz kategorie</a>
                     </div>
-
-                    <div class="proof-ticker">
-                        <span class="proof-dot"></span>
-                        <span class="proof-text" id="proofText">Wczoraj 12 kupujących złożyło zapytanie o palety Amazon</span>
-                    </div>
                 </div>
 
                 <div class="hero-card">
@@ -828,6 +923,46 @@
             </div>
         </div>
     </section>
+
+    <div class="stats-strip">
+        <div class="stat-item">
+            <div class="stat-val">240+</div>
+            <div class="stat-lbl t-txt" data-ru="Паллет на складе" data-en="Pallets in stock" data-pl="Palet w magazynie">Паллет на складе</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-val">2 000+</div>
+            <div class="stat-lbl t-txt" data-ru="Продано паллет" data-en="Pallets sold" data-pl="Sprzedanych palet">Продано паллет</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-val">10%</div>
+            <div class="stat-lbl t-txt" data-ru="Скидка оптовикам" data-en="Wholesale discount" data-pl="Rabat hurtowy">Скидка оптовикам</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-val">7 dni</div>
+            <div class="stat-lbl t-txt" data-ru="Цикл поставки" data-en="Delivery cycle" data-pl="Cykl dostawy">Цикл поставки</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-val" id="live-count">15</div>
+            <div class="stat-lbl t-txt" data-ru="Смотрят сейчас" data-en="Viewing now" data-pl="Ogląda teraz">Смотрят сейчас</div>
+        </div>
+    </div>
+
+    <div class="proof-bar">
+        <div class="proof-inner" id="proof-ticker">
+            <div class="proof-track">
+                <span class="proof-item"><span class="dot"></span>Заказан <strong>Mystery Box</strong></span>
+                <span class="proof-item"><span class="dot"></span>Новая поставка <strong>на складе!</strong></span>
+                <span class="proof-item"><span class="dot"></span>Заказан <strong>Mystery Box</strong></span>
+                <span class="proof-item"><span class="dot"></span>Новая поставка <strong>на складе!</strong></span>
+            </div>
+            <div class="proof-track" aria-hidden="true">
+                <span class="proof-item"><span class="dot"></span>Заказан <strong>Mystery Box</strong></span>
+                <span class="proof-item"><span class="dot"></span>Новая поставка <strong>на складе!</strong></span>
+                <span class="proof-item"><span class="dot"></span>Заказан <strong>Mystery Box</strong></span>
+                <span class="proof-item"><span class="dot"></span>Новая поставка <strong>на складе!</strong></span>
+            </div>
+        </div>
+    </div>
 
     <section id="oferta">
         <div class="container">
@@ -1082,20 +1217,32 @@
         }
 
         const proofEvents = [
-            { pl: 'Wczoraj <strong>12 kupujących</strong> złożyło zapytanie o palety Amazon', ru: 'Вчера <strong>12 покупателей</strong> отправили запрос на паллеты Amazon', en: 'Yesterday <strong>12 buyers</strong> requested Amazon pallet offers' },
-            { pl: 'Dziś wysłano <strong>4 partie palet</strong> na terenie Polski', ru: 'Сегодня отправлено <strong>4 партии паллет</strong> по Польше', en: '<strong>4 pallet shipments</strong> dispatched today across Poland' },
-            { pl: 'Ostatnie zapytanie: <strong>Paleta Mix</strong>', ru: 'Последний запрос: <strong>Микс-паллета</strong>', en: 'Latest inquiry: <strong>Mixed Pallet</strong>' }
+            { pl: 'Klient zamówił <strong>Mystery Box</strong>', ru: 'Заказан <strong>Mystery Box</strong>', en: 'Ordered a <strong>Mystery Box</strong>' },
+            { pl: 'Nowa dostawa <strong>dostępna!</strong>', ru: 'Новая поставка <strong>на складе!</strong>', en: 'New delivery <strong>available!</strong>' }
         ];
-        let proofIdx = 0;
 
-        function renderProof(lang) {
-            const el = document.getElementById('proofText');
-            if (!el) return;
-            const item = proofEvents[proofIdx % proofEvents.length];
-            el.innerHTML = item[lang] || item.pl;
+        function buildTicker(lang) {
+            const ticker = document.getElementById('proof-ticker');
+            if (!ticker) return;
+            const items = [...proofEvents, ...proofEvents];
+            const trackHtml = items
+                .map(e => `<span class="proof-item"><span class="dot"></span>${e[lang] || e.pl}</span>`)
+                .join('');
+
+            ticker.innerHTML = `
+                <div class="proof-track">${trackHtml}</div>
+                <div class="proof-track" aria-hidden="true">${trackHtml}</div>
+            `;
         }
 
-        setInterval(() => { proofIdx++; renderProof(currentLang); }, 4200);
+        let liveVisitors = 15;
+        const liveEl = document.getElementById('live-count');
+        if (liveEl) {
+            setInterval(() => {
+                liveVisitors = Math.max(4, Math.min(31, liveVisitors + Math.floor(Math.random() * 5) - 2));
+                liveEl.textContent = liveVisitors;
+            }, 6000);
+        }
 
         function setLang(lang) {
             currentLang = lang;
@@ -1117,7 +1264,7 @@
                 if (val) el.setAttribute('placeholder', val);
             });
 
-            renderProof(lang);
+            buildTicker(lang);
         }
 
         const phoneInput = document.querySelector("#f_phone");
