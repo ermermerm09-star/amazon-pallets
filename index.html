@@ -715,8 +715,99 @@
             margin-bottom: 14px;
         }
 
+        /* Тёмная маска телефона для intl-tel-input */
         .iti {
             width: 100%;
+            --iti-path-flags-path: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/img/flags.webp";
+        }
+
+        .iti__tel-input,
+        .iti input[type="tel"],
+        #f_phone {
+            width: 100% !important;
+            background-color: var(--bg) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 5px !important;
+            padding: 14px 14px 14px 96px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+        }
+
+        .iti__tel-input:focus,
+        .iti input[type="tel"]:focus,
+        #f_phone:focus {
+            outline: none !important;
+            border-color: var(--accent) !important;
+        }
+
+        .iti__country-container,
+        .iti__selected-flag {
+            background-color: transparent !important;
+        }
+
+        .iti__selected-country {
+            background-color: var(--surface) !important;
+            border-right: 1px solid var(--border) !important;
+            border-radius: 5px 0 0 5px !important;
+            color: var(--text) !important;
+        }
+
+        .iti__selected-country:hover,
+        .iti__selected-country[aria-expanded="true"] {
+            background-color: var(--card) !important;
+        }
+
+        .iti__selected-dial-code {
+            color: var(--text) !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+        }
+
+        .iti__arrow {
+            border-top-color: var(--muted) !important;
+        }
+
+        .iti__arrow--up {
+            border-bottom-color: var(--accent) !important;
+        }
+
+        .iti__dropdown-content {
+            background-color: var(--card) !important;
+            border: 1px solid var(--border) !important;
+            color: var(--text) !important;
+            border-radius: 6px !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65) !important;
+        }
+
+        .iti__search-input {
+            background-color: var(--bg) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 4px !important;
+        }
+
+        .iti__country {
+            color: var(--text) !important;
+        }
+
+        .iti__country:hover,
+        .iti__country.iti__highlight,
+        .iti__country--highlight {
+            background-color: var(--border) !important;
+        }
+
+        .iti__dial-code {
+            color: var(--muted) !important;
+        }
+
+        /* Убирает белый фон при автозаполнении в Chrome/Edge */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--text) !important;
+            -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
         }
 
         footer {
@@ -1276,6 +1367,7 @@
                 separateDialCode: true,
                 strictMode: true,
                 formatAsYouType: true,
+                dropdownContainer: document.body,
                 utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/utils.js"
             });
         }
