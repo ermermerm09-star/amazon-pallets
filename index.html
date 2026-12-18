@@ -152,7 +152,7 @@
 
         .nav-links {
             display: flex;
-            gap: 22px;
+            gap: 20px;
             list-style: none;
             align-items: center;
             flex-shrink: 0;
@@ -179,6 +179,15 @@
             color: var(--text);
         }
 
+        .nav-retail-link {
+            color: var(--muted) !important;
+            padding: 6px 4px;
+        }
+
+        .nav-retail-link:hover {
+            color: var(--accent) !important;
+        }
+
         .nav-cta {
             background: var(--accent);
             color: #000 !important;
@@ -186,6 +195,10 @@
             border-radius: 4px;
             font-weight: 800 !important;
             font-size: 12px !important;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.9;
         }
 
         .hamburger {
@@ -732,6 +745,8 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="#oferta" class="t-nav" data-pl="OFERTA HURTOWA" data-ru="ОПТОВЫЕ ПАЛЛЕТЫ"
                         data-en="WHOLESALE OFFER" onclick="closeMenu()">OFERTA HURTOWA</a></li>
+                <li><a href="oferta-detaliczna.html" class="t-nav nav-retail-link" data-pl="DETAL"
+                        data-ru="РОЗНИЦА" data-en="RETAIL" onclick="closeMenu()">DETAL</a></li>
                 <li><a href="#jak" class="t-nav" data-pl="JAK TO DZIAŁA" data-ru="КАК ЭТО РАБОТАЕТ"
                         data-en="HOW IT WORKS" onclick="closeMenu()">JAK TO DZIAŁA</a></li>
                 <li><a href="#kontakt" class="t-nav" data-pl="KONTAKT" data-ru="КОНТАКТ" data-en="CONTACT"
@@ -768,16 +783,17 @@
                     </div>
 
                     <h1>
-                        <span class="t-txt" data-pl="Palety Amazon" data-ru="Паллеты Amazon"
-                            data-en="Amazon pallets">Palety Amazon</span>
-                        <span class="hl t-txt" data-pl="z marżą." data-ru="под маржу." data-en="for margin.">z marżą.</span>
+                        <span class="t-txt" data-pl="Palety Amazon." data-ru="Паллеты Amazon."
+                            data-en="Amazon pallets.">Palety Amazon.</span>
+                        <span class="hl t-txt" data-pl="Hurt bez pośredników." data-ru="Опт без посредников."
+                            data-en="Wholesale direct.">Hurt bez pośredników.</span>
                     </h1>
 
                     <p class="hero-sub t-txt"
-                        data-pl="Nieotwierane zwroty z magazynów Europy w hurcie od 499 zł. Szybka dostawa po Polsce i jasny cennik kategorii — bez pośredników."
-                        data-ru="Нераспечатанные возвраты со складов Европы оптом от 499 zł. Доставка по всей Польше и понятные категории — без посредников."
-                        data-en="Unopened European returns wholesale from 499 zł. Nationwide Poland delivery and clear categories — no middlemen.">
-                        Nieotwierane zwroty z magazynów Europy w hurcie od 499 zł. Szybka dostawa po Polsce i jasny cennik kategorii — bez pośredników.
+                        data-pl="Nieotwierane zwroty z magazynów Europy w hurcie od 499 zł. Szybka dostawa po Polsce i jasny cennik kategorii."
+                        data-ru="Нераспечатанные возвраты со складов Европы оптом от 499 zł. Доставка по всей Польше и понятные категории."
+                        data-en="Unopened European returns wholesale from 499 zł. Nationwide Poland delivery and clear categories.">
+                        Nieotwierane zwroty z magazynów Europy w hurcie od 499 zł. Szybka dostawa po Polsce i jasny cennik kategorii.
                     </p>
 
                     <div class="hero-actions">
