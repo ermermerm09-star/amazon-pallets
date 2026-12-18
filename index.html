@@ -7,14 +7,14 @@
 
     <title>Palety Amazon Zwroty Hurt — Od 499 zł | Bezpośredni importer w Polsce</title>
     <meta name="description"
-        content="Kupuj palety zwrotów Amazon w hurcie od 499 zł. Elektronikę, AGD, narzędzia i mixy z Niemiec oraz UK. Bezpośredni importer w Polsce — dostawa na terenie całego kraju.">
+        content="Kupuj palety zwrotów Amazon w hurcie od 499 zł. Elektronika, AGD, narzędzia i mixy z Europy. Bezpośredni importer w Polsce — Firma MIKO.">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/css/intlTelInput.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
+
     <style>
         :root {
             --bg: #0d0d0d;
@@ -22,6 +22,7 @@
             --card: #1e1e1e;
             --border: #2b2b2b;
             --accent: #e8ff00;
+            --accent2: #ff6b35;
             --status-green: #00e676;
             --text: #f0f0f0;
             --muted: #a3a3a3;
@@ -178,16 +179,6 @@
             color: var(--text);
         }
 
-        .nav-retail-link {
-            color: var(--muted) !important;
-            padding: 7px 4px;
-            transition: color 0.2s;
-        }
-
-        .nav-retail-link:hover {
-            color: var(--accent) !important;
-        }
-
         .nav-cta {
             background: var(--accent);
             color: #000 !important;
@@ -195,10 +186,6 @@
             border-radius: 4px;
             font-weight: 800 !important;
             font-size: 12px !important;
-        }
-
-        .nav-cta:hover {
-            opacity: 0.9;
         }
 
         .hamburger {
@@ -223,9 +210,9 @@
             display: none;
         }
 
-        /* HERO */
+        /* HERO (StoryBrand — 8-second clarity, strictly 2 buttons) */
         .hero {
-            padding: 80px 0 88px;
+            padding: 76px 0 84px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -250,7 +237,6 @@
             font-weight: 700;
             color: var(--text);
             white-space: nowrap;
-            flex-shrink: 0;
             line-height: 1.2;
             margin-bottom: 18px;
         }
@@ -263,17 +249,12 @@
             flex-shrink: 0;
         }
 
-        .hero-badge .t-txt {
-            display: inline-block;
-            white-space: nowrap;
-        }
-
         h1 {
-            font-size: clamp(38px, 6.2vw, 76px);
+            font-size: clamp(36px, 5.6vw, 70px);
             font-weight: 900;
             line-height: 1.03;
             letter-spacing: -1.5px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             color: var(--text);
         }
 
@@ -286,13 +267,8 @@
             color: var(--muted);
             line-height: 1.65;
             max-width: 560px;
-            margin-bottom: 32px;
+            margin-bottom: 30px;
             font-weight: 400;
-        }
-
-        .hero-sub strong {
-            color: var(--text);
-            font-weight: 600;
         }
 
         .hero-actions {
@@ -325,41 +301,21 @@
         .btn-secondary {
             background: transparent;
             color: var(--text);
-            padding: 15px 22px;
-            border-radius: 5px;
-            font-weight: 600;
-            font-size: 13px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            border: 1px solid var(--border);
-            transition: border-color 0.2s;
-            text-align: center;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--text);
-        }
-
-        .btn-secondary-retail {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 14px 22px;
+            padding: 15px 24px;
             border-radius: 5px;
             font-weight: 700;
             font-size: 13px;
             text-decoration: none;
-            letter-spacing: 0.02em;
-            background: transparent;
-            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
             border: 1px solid var(--border);
-            transition: all 0.2s;
+            transition: border-color 0.2s, color 0.2s;
+            text-align: center;
         }
 
-        .btn-secondary-retail:hover {
+        .btn-secondary:hover {
             border-color: var(--accent);
             color: var(--accent);
         }
@@ -420,6 +376,38 @@
             flex-shrink: 0;
         }
 
+        .proof-ticker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .proof-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--status-green);
+            flex-shrink: 0;
+            animation: proof-pulse 2s infinite;
+        }
+
+        @keyframes proof-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .proof-text strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
         /* SECTIONS */
         section {
             padding: 80px 0;
@@ -451,14 +439,8 @@
             font-size: 14px;
             color: var(--muted);
             margin-top: 10px;
-            max-width: 540px;
+            max-width: 560px;
             line-height: 1.6;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
         }
 
         .grid-3 {
@@ -469,41 +451,110 @@
 
         .grid-4 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
         }
 
-        .card {
+        .product-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 26px;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            background: #111;
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 3px;
+            letter-spacing: 0.06em;
+        }
+
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 14px;
         }
 
         .card-title {
             font-size: 18px;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: var(--text);
-        }
-
-        .card-price {
-            font-size: 28px;
-            font-weight: 900;
-            color: var(--accent);
-            margin-bottom: 12px;
-        }
-
-        .card-price span {
-            font-size: 13px;
-            color: var(--muted);
-            font-weight: 600;
         }
 
         .card-desc {
             font-size: 13px;
             color: var(--muted);
             line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .card-price {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .product-tags {
+            display: flex;
+            gap: 5px;
+        }
+
+        .ptag {
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .ptag-a { background: #00e67618; color: var(--status-green); border: 1px solid #00e67640; }
+        .ptag-b { background: #ff6b3518; color: var(--accent2); border: 1px solid #ff6b3540; }
+        .ptag-c { background: #88888818; color: #bbb; border: 1px solid #88888840; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 26px;
         }
 
         .step-num {
@@ -549,27 +600,6 @@
             color: var(--accent);
         }
 
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #252525;
-            border: 1px solid #383838;
-            color: var(--text);
-            padding: 9px 16px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            margin-right: 10px;
-            margin-top: 8px;
-            transition: border-color 0.2s;
-        }
-
-        .social-btn:hover {
-            border-color: var(--accent);
-        }
-
         .native-form input,
         .native-form select,
         .native-form textarea {
@@ -598,23 +628,6 @@
             width: 100%;
         }
 
-        .iti__country-list {
-            background-color: var(--card) !important;
-            border: 1px solid var(--border) !important;
-            color: #fff !important;
-        }
-
-        .iti__country:hover,
-        .iti__country.iti__highlight {
-            background-color: var(--border) !important;
-        }
-
-        .iti__search-input {
-            background-color: var(--bg) !important;
-            color: #fff !important;
-            border: 1px solid var(--border) !important;
-        }
-
         footer {
             padding: 32px 0;
         }
@@ -635,33 +648,9 @@
             color: var(--text);
         }
 
-        footer a.footer-retail {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 700;
-        }
-
         @media(max-width: 1160px) {
-            :root {
-                --side-pad: 20px;
-            }
-
-            nav {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-            }
-
-            nav .container {
-                padding-top: 12px;
-                padding-bottom: 12px;
-            }
-
-            .logo {
-                font-size: 18px;
-            }
-
+            :root { --side-pad: 20px; }
+            nav { position: fixed; top: 0; left: 0; width: 100%; }
             .nav-links {
                 position: fixed;
                 top: 0;
@@ -678,41 +667,9 @@
                 padding: 80px 20px 20px;
                 margin: 0;
             }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links li {
-                width: 100%;
-                display: flex;
-                justify-content: center;
-            }
-
-            .nav-links a {
-                font-size: 20px;
-                font-weight: 800;
-                color: var(--text);
-                display: block;
-                text-align: center;
-                width: 100%;
-            }
-
-            .nav-links a.nav-cta {
-                width: auto;
-                min-width: 240px;
-                padding: 12px 24px;
-            }
-
-            .contact-info-mini,
-            .lang-switcher-wrap {
-                display: none;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
+            .nav-links.active { right: 0; }
+            .contact-info-mini, .lang-switcher-wrap { display: none; }
+            .hamburger { display: flex; }
             .mobile-menu-footer {
                 display: flex;
                 flex-direction: column;
@@ -722,12 +679,7 @@
                 width: 100%;
                 padding-bottom: 30px;
             }
-
-            .mobile-langs {
-                display: flex;
-                gap: 15px;
-            }
-
+            .mobile-langs { display: flex; gap: 15px; }
             .mobile-langs .lang-btn {
                 background: transparent;
                 border: 1px solid var(--border);
@@ -738,115 +690,22 @@
                 font-weight: 800;
                 cursor: pointer;
             }
-
             .mobile-langs .lang-btn.active {
                 background: var(--card);
                 color: var(--text);
                 border-color: var(--accent);
             }
-
-            .mobile-phones {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
-            }
-
-            .mobile-phones a {
-                color: var(--muted);
-                font-size: 16px;
-                text-decoration: none;
-                font-weight: 600;
-            }
-
-            .mobile-phones span {
-                color: var(--accent);
-                font-weight: 800;
-                margin-right: 8px;
-            }
-
-            .hamburger.active span:nth-child(1) {
-                transform: translateY(8px) rotate(45deg);
-                background: var(--accent);
-            }
-
-            .hamburger.active span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .hamburger.active span:nth-child(3) {
-                transform: translateY(-8px) rotate(-45deg);
-                background: var(--accent);
-            }
-
-            .hero {
-                padding-top: 112px;
-                padding-bottom: 64px;
-            }
-
-            section {
-                padding: 64px 0;
-            }
+            .mobile-phones { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+            .mobile-phones a { color: var(--muted); font-size: 16px; text-decoration: none; font-weight: 600; }
+            .hero { padding-top: 112px; padding-bottom: 64px; }
+            section { padding: 64px 0; }
         }
 
         @media(max-width: 820px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-                gap: 36px;
-            }
-
-            .contact-box {
-                grid-template-columns: 1fr;
-                padding: 24px;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .btn-primary,
-            .btn-secondary,
-            .btn-secondary-retail {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        .proof-ticker {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-            padding: 9px 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .proof-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--status-green);
-            flex-shrink: 0;
-            animation: proof-pulse 2s infinite;
-        }
-
-        @keyframes proof-pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-
-        .proof-text {
-            line-height: 1.4;
-        }
-
-        .proof-text strong {
-            color: var(--text);
-            font-weight: 700;
+            .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+            .contact-box { grid-template-columns: 1fr; padding: 24px; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -856,7 +715,7 @@
     <nav id="navbar">
         <div class="container">
             <div class="nav-left">
-                <div class="logo">AMAZON<span>PALETTY</span></div>
+                <a href="#" class="logo">AMAZON<span>PALETTY</span></a>
 
                 <div class="contact-info-mini">
                     <a href="tel:+48696526921"><span>PL</span>+48 696 526 921</a>
@@ -873,8 +732,6 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="#oferta" class="t-nav" data-pl="OFERTA HURTOWA" data-ru="ОПТОВЫЕ ПАЛЛЕТЫ"
                         data-en="WHOLESALE OFFER" onclick="closeMenu()">OFERTA HURTOWA</a></li>
-                <li><a href="oferta-detaliczna.html" class="t-nav nav-retail-link" data-pl="OFERTA DETALICZNA"
-                        data-ru="РОЗНИЦА" data-en="RETAIL OFFER" onclick="closeMenu()">OFERTA DETALICZNA</a></li>
                 <li><a href="#jak" class="t-nav" data-pl="JAK TO DZIAŁA" data-ru="КАК ЭТО РАБОТАЕТ"
                         data-en="HOW IT WORKS" onclick="closeMenu()">JAK TO DZIAŁA</a></li>
                 <li><a href="#kontakt" class="t-nav" data-pl="KONTAKT" data-ru="КОНТАКТ" data-en="CONTACT"
@@ -905,22 +762,22 @@
                 <div>
                     <div class="hero-badge">
                         <span class="hero-badge-dot"></span>
-                        <span class="t-txt" data-pl="Bezpośredni importer w Polsce"
-                            data-ru="Прямой импортер в Польше" data-en="Direct importer in Poland">Bezpośredni
-                            importer w Polsce</span>
+                        <span class="t-txt" data-pl="Bezpośredni importer w Polsce · Firma MIKO"
+                            data-ru="Прямой импортер в Польше · Firma MIKO"
+                            data-en="Direct importer in Poland · Firma MIKO">Bezpośredni importer w Polsce · Firma MIKO</span>
                     </div>
 
                     <h1>
-                        <span class="t-txt" data-pl="Palety" data-ru="Паллеты" data-en="Amazon">Palety</span>
-                        <span class="hl t-txt" data-pl="Amazon." data-ru="Amazon." data-en="pallets.">Amazon.</span>
+                        <span class="t-txt" data-pl="Palety Amazon" data-ru="Паллеты Amazon"
+                            data-en="Amazon pallets">Palety Amazon</span>
+                        <span class="hl t-txt" data-pl="z marżą." data-ru="под маржу." data-en="for margin.">z marżą.</span>
                     </h1>
 
                     <p class="hero-sub t-txt"
-                        data-pl="Nieotwierane zwroty konsumenckie z magazynów Amazon w Europie. W pełni nieprzebrane, w oryginalnych opakowaniach."
-                        data-ru="Нераспечатанные возвраты со складов Amazon в Европе. Без предварительного отбора, в заводской упаковке."
-                        data-en="Unopened customer returns from Amazon warehouses in Europe. Completely unsorted, in original packaging.">
-                        Nieotwierane zwroty konsumenckie z magazynów Amazon w Europie. W pełni nieprzebrane, w
-                        oryginalnych opakowaniach.
+                        data-pl="Nieotwierane zwroty z magazynów Europy w hurcie od 499 zł. Szybka dostawa po Polsce i jasny cennik kategorii — bez pośredników."
+                        data-ru="Нераспечатанные возвраты со складов Европы оптом от 499 zł. Доставка по всей Польше и понятные категории — без посредников."
+                        data-en="Unopened European returns wholesale from 499 zł. Nationwide Poland delivery and clear categories — no middlemen.">
+                        Nieotwierane zwroty z magazynów Europy w hurcie od 499 zł. Szybka dostawa po Polsce i jasny cennik kategorii — bez pośredników.
                     </p>
 
                     <div class="hero-actions">
@@ -928,15 +785,11 @@
                             data-ru="Запросить предложение" data-en="Request offer">Zapytaj o ofertę</a>
                         <a href="#oferta" class="btn-secondary t-txt" data-pl="Zobacz kategorie"
                             data-ru="Смотреть категории" data-en="View categories">Zobacz kategorie</a>
-                        <a href="oferta-detaliczna.html" class="btn-secondary-retail t-txt"
-                            data-pl="Oferta detaliczna →" data-ru="Розничный каталог →"
-                            data-en="Retail offer →">Oferta detaliczna →</a>
                     </div>
 
-                    <div class="proof-ticker" id="proofTicker">
+                    <div class="proof-ticker">
                         <span class="proof-dot"></span>
-                        <span class="proof-text" id="proofText">Wczoraj 12 kupujących złożyło zapytanie o palety
-                            Amazon</span>
+                        <span class="proof-text" id="proofText">Wczoraj 12 kupujących złożyło zapytanie o palety Amazon</span>
                     </div>
                 </div>
 
@@ -946,16 +799,14 @@
                     <div class="hero-price-big">499 zł</div>
                     <div class="hero-price-note t-txt" data-pl="za paletę — dostawa na terenie całej Polski"
                         data-ru="за паллету — доставка по всей Польше"
-                        data-en="per pallet — nationwide delivery in Poland">za paletę — dostawa na terenie całej
-                        Polski</div>
+                        data-en="per pallet — nationwide delivery in Poland">za paletę — dostawa na terenie całej Polski</div>
                     <ul class="hero-perks">
                         <li class="t-txt" data-pl="100% nieprzebrany towar" data-ru="100% без отбора"
                             data-en="100% unsorted stock">100% nieprzebrany towar</li>
                         <li class="t-txt" data-pl="Dostawa w całej Polsce" data-ru="Доставка по всей Польше"
                             data-en="Delivery across Poland">Dostawa w całej Polsce</li>
-                        <li class="t-txt" data-pl="Pełne wsparcie po polsku i rosyjsku"
-                            data-ru="Поддержка на русском и польском" data-en="Support in PL, RU & EN">Pełne wsparcie
-                            po polsku i rosyjsku</li>
+                        <li class="t-txt" data-pl="Wsparcie PL / RU / EN" data-ru="Поддержка PL / RU / EN"
+                            data-en="Support in PL, RU & EN">Wsparcie PL / RU / EN</li>
                     </ul>
                 </div>
             </div>
@@ -970,56 +821,101 @@
                 <h2 class="t-txt" data-pl="Wybierz kategorię." data-ru="Выберите категорию."
                     data-en="Choose a category.">Wybierz kategorię.</h2>
                 <p class="section-sub t-txt"
-                    data-pl="Każda kategoria to osobne źródło zwrotów. Zapytaj o aktualną dostępność i cennik."
-                    data-ru="Каждая категория — отдельный поток возвратов. Уточните наличие и актуальный прайс."
-                    data-en="Each category is a separate return stream. Ask for live availability and pricing.">Każda
-                    kategoria to osobne źródło zwrotów. Zapytaj o aktualną dostępność i cennik.</p>
+                    data-pl="Każda kategoria to osobny strumień zwrotów. Zapytaj o aktualną dostępność i rabat hurtowy."
+                    data-ru="Каждая категория — отдельный поток возвратов. Уточните наличие и оптовый прайс."
+                    data-en="Each category is a separate return stream. Ask for live availability and wholesale pricing.">
+                    Każda kategoria to osobny strumień zwrotów. Zapytaj o aktualną dostępność i rabat hurtowy.
+                </p>
             </div>
 
             <div class="grid-4">
-                <div class="card">
-                    <div class="card-title t-txt" data-pl="Elektronika" data-ru="Электроника"
-                        data-en="Electronics">Elektronika</div>
-                    <div class="card-price">od 499 zł</div>
-                    <p class="card-desc t-txt"
-                        data-pl="Akcesoria, audio, smart home, gadżety i drobny sprzęt elektroniczny."
-                        data-ru="Аксессуары, аудио, умный дом, гаджеты и мелкая электроника."
-                        data-en="Accessories, audio, smart home, gadgets and small electronics.">Akcesoria, audio,
-                        smart home, gadżety i drobny sprzęt elektroniczny.</p>
-                </div>
+                <article class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Ogród">
+                        <span class="product-badge">Amazon</span>
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="card-title t-txt" data-pl="Ogród" data-ru="Сад и огород" data-en="Garden">Ogród</div>
+                            <p class="card-desc t-txt"
+                                data-pl="Narzędzia ogrodowe, donice, wyposażenie zewnętrzne i akcesoria."
+                                data-ru="Садовый ассортимент: инструменты, кашпо, товары для участка."
+                                data-en="Garden assortment: tools, planters and outdoor gear.">
+                                Narzędzia ogrodowe, donice, wyposażenie zewnętrzne i akcesoria.
+                            </p>
+                        </div>
+                        <div class="product-footer">
+                            <div class="card-price t-txt" data-pl="1 000 zł" data-ru="1 000 PLN" data-en="€230">1 000 zł</div>
+                            <div class="product-tags"><span class="ptag ptag-a">A</span><span class="ptag ptag-b">B</span><span class="ptag ptag-c">C</span></div>
+                        </div>
+                    </div>
+                </article>
 
-                <div class="card">
-                    <div class="card-title t-txt" data-pl="AGD i Dom" data-ru="Бытовая техника и дом"
-                        data-en="Appliances & Home">AGD i Dom</div>
-                    <div class="card-price">od 499 zł</div>
-                    <p class="card-desc t-txt"
-                        data-pl="Ekspresy, odkurzacze, urządzenia kuchenne oraz wyposażenie wnętrz."
-                        data-ru="Кофемашины, пылесосы, кухонная техника и товары для дома."
-                        data-en="Coffee makers, vacuums, kitchen appliances and home goods.">Ekspresy, odkurzacze,
-                        urządzenia kuchenne oraz wyposażenie wnętrz.</p>
-                </div>
+                <article class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80" alt="Dom — Mix">
+                        <span class="product-badge">Amazon</span>
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="card-title t-txt" data-pl="Dom — Mix" data-ru="Дом — Микс" data-en="Home — Mix">Dom — Mix</div>
+                            <p class="card-desc t-txt"
+                                data-pl="Wyposażenie wnętrz, oświetlenie, tekstylia i drobne AGD."
+                                data-ru="Товары для дома: свет, текстиль, декор и бытовые мелочи."
+                                data-en="Home goods: lighting, textiles, decor and everyday items.">
+                                Wyposażenie wnętrz, oświetlenie, tekstylia i drobne AGD.
+                            </p>
+                        </div>
+                        <div class="product-footer">
+                            <div class="card-price t-txt" data-pl="1 400 zł" data-ru="1 400 PLN" data-en="€325">1 400 zł</div>
+                            <div class="product-tags"><span class="ptag ptag-a">A</span><span class="ptag ptag-b">B</span></div>
+                        </div>
+                    </div>
+                </article>
 
-                <div class="card">
-                    <div class="card-title t-txt" data-pl="Narzędzia" data-ru="Инструменты" data-en="Tools">
-                        Narzędzia</div>
-                    <div class="card-price">od 499 zł</div>
-                    <p class="card-desc t-txt"
-                        data-pl="Elektronarzędzia, sprzęt warsztatowy, akcesoria ogrodowe i budowlane."
-                        data-ru="Электроинструмент, оборудование для мастерской, сад и стройка."
-                        data-en="Power tools, workshop gear, garden and construction equipment.">Elektronarzędzia, sprzęt
-                        warsztatowy, akcesoria ogrodowe i budowlane.</p>
-                </div>
+                <article class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?w=700&q=80" alt="Elektronika">
+                        <span class="product-badge">Amazon</span>
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="card-title t-txt" data-pl="Elektronika" data-ru="Электроника" data-en="Electronics">Elektronika</div>
+                            <p class="card-desc t-txt"
+                                data-pl="Audio, akcesoria, smart home, gadżety i sprzęt użytkowy."
+                                data-ru="Аудио, аксессуары, умный дом, гаджеты и электроника."
+                                data-en="Audio, accessories, smart home, gadgets and consumer tech.">
+                                Audio, akcesoria, smart home, gadżety i sprzęt użytkowy.
+                            </p>
+                        </div>
+                        <div class="product-footer">
+                            <div class="card-price t-txt" data-pl="1 800 zł" data-ru="1 800 PLN" data-en="€415">1 800 zł</div>
+                            <div class="product-tags"><span class="ptag ptag-a">A</span><span class="ptag ptag-b">B</span><span class="ptag ptag-c">C</span></div>
+                        </div>
+                    </div>
+                </article>
 
-                <div class="card">
-                    <div class="card-title t-txt" data-pl="Palety Mix" data-ru="Микс-паллеты"
-                        data-en="Mixed Pallets">Palety Mix</div>
-                    <div class="card-price">od 499 zł</div>
-                    <p class="card-desc t-txt"
-                        data-pl="Różnorodny asortyment z wielu działów — idealny na start lub do sprzedaży detalicznej."
-                        data-ru="Разнообразный ассортимент из разных категорий — отличный вариант для старта или розницы."
-                        data-en="Varied assortment across departments — great for starting or retail.">Różnorodny
-                        asortyment z wielu działów — idealny na start lub do sprzedaży detalicznej.</p>
-                </div>
+                <article class="product-card">
+                    <div class="product-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80" alt="Palety Mix">
+                        <span class="product-badge">OD 499 zł</span>
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="card-title t-txt" data-pl="Palety Mix" data-ru="Микс-паллеты" data-en="Mixed Pallets">Palety Mix</div>
+                            <p class="card-desc t-txt"
+                                data-pl="Wielokategoriiowe palety startowe B/C z rabatami na wyprzedaży."
+                                data-ru="Стартовые микс-паллеты B/C с акционными скидками."
+                                data-en="Multi-category B/C starter pallets with clearance pricing.">
+                                Wielokategoriiowe palety startowe B/C z rabatami na wyprzedaży.
+                            </p>
+                        </div>
+                        <div class="product-footer">
+                            <div class="card-price t-txt" data-pl="od 499 zł" data-ru="от 499 PLN" data-en="from €115">od 499 zł</div>
+                            <div class="product-tags"><span class="ptag ptag-b">B</span><span class="ptag ptag-c">C</span></div>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -1027,10 +923,8 @@
     <section id="jak">
         <div class="container">
             <div class="section-head">
-                <div class="section-tag t-txt" data-pl="Proces" data-ru="Как проходит сделка" data-en="Process">
-                    Proces</div>
-                <h2 class="t-txt" data-pl="Trzy proste kroki." data-ru="Три простых шага."
-                    data-en="Three simple steps.">Trzy proste kroki.</h2>
+                <div class="section-tag t-txt" data-pl="Proces" data-ru="Как проходит сделка" data-en="Process">Proces</div>
+                <h2 class="t-txt" data-pl="Trzy proste kroki." data-ru="Три простых шага." data-en="Three simple steps.">Trzy proste kroki.</h2>
             </div>
 
             <div class="grid-3">
@@ -1040,30 +934,31 @@
                     <p class="card-desc t-txt"
                         data-pl="Napisz lub zadzwoń — podpowiemy aktualnie dostępne palety oraz ceny."
                         data-ru="Напишите или позвоните — подскажем актуальное наличие паллет и цены."
-                        data-en="Message or call — we will share current pallet availability and pricing.">Napisz lub
-                        zadzwoń — podpowiemy aktualnie dostępne palety oraz ceny.</p>
+                        data-en="Message or call — we will share current pallet availability and pricing.">
+                        Napisz lub zadzwoń — podpowiemy aktualnie dostępne palety oraz ceny.
+                    </p>
                 </div>
 
                 <div class="card">
                     <div class="step-num">02</div>
-                    <div class="card-title t-txt" data-pl="Wybór palety" data-ru="Выбор паллеты"
-                        data-en="Pallet selection">Wybór palety</div>
+                    <div class="card-title t-txt" data-pl="Wybór palety" data-ru="Выбор паллеты" data-en="Pallet selection">Wybór palety</div>
                     <p class="card-desc t-txt"
                         data-pl="Dobierz kategorię i liczbę palet dopasowaną do Twojego budżetu."
                         data-ru="Выберите категорию и количество паллет под ваш бюджет."
-                        data-en="Choose the category and number of pallets that fit your budget.">Dobierz kategorię i
-                        liczbę palet dopasowaną do Twojego budżetu.</p>
+                        data-en="Choose the category and number of pallets that fit your budget.">
+                        Dobierz kategorię i liczbę palet dopasowaną do Twojego budżetu.
+                    </p>
                 </div>
 
                 <div class="card">
                     <div class="step-num">03</div>
-                    <div class="card-title t-txt" data-pl="Dostawa" data-ru="Доставка" data-en="Delivery">Dostawa
-                    </div>
+                    <div class="card-title t-txt" data-pl="Dostawa" data-ru="Доставка" data-en="Delivery">Dostawa</div>
                     <p class="card-desc t-txt"
                         data-pl="Odbiór osobisty lub szybka wysyłka kurierska na terenie całej Polski."
                         data-ru="Самовывоз или быстрая доставка по всей территории Польши."
-                        data-en="Warehouse pickup or fast courier delivery across Poland.">Odbiór osobisty lub szybka
-                        wysyłka kurierska na terenie całej Polski.</p>
+                        data-en="Warehouse pickup or fast courier delivery across Poland.">
+                        Odbiór osobisty lub szybka wysyłka kurierska na terenie całej Polski.
+                    </p>
                 </div>
             </div>
         </div>
@@ -1073,21 +968,17 @@
         <div class="container">
             <div class="section-head">
                 <div class="section-tag t-txt" data-pl="Kontakt" data-ru="Контакты" data-en="Contact">Kontakt</div>
-                <h2 class="t-txt" data-pl="Porozmawiajmy." data-ru="Свяжитесь с нами." data-en="Let's talk.">
-                    Porozmawiajmy.</h2>
+                <h2 class="t-txt" data-pl="Porozmawiajmy." data-ru="Свяжитесь с нами." data-en="Let's talk.">Porozmawiajmy.</h2>
             </div>
 
             <div class="contact-box" id="zamow">
                 <div>
                     <div class="contact-row">
-                        <div class="contact-label t-txt" data-pl="Telefon (Polski)" data-ru="Телефон (Польский)"
-                            data-en="Phone (Polish)">Telefon (Polski)</div>
+                        <div class="contact-label t-txt" data-pl="Telefon (Polski)" data-ru="Телефон (Польский)" data-en="Phone (Polish)">Telefon (Polski)</div>
                         <a href="tel:+48696526921" class="contact-val">+48 696 526 921</a>
                     </div>
                     <div class="contact-row">
-                        <div class="contact-label t-txt" data-pl="Telefon (Rosyjski / Ukraiński)"
-                            data-ru="Телефон (Русский / Украинский)" data-en="Phone (Russian / Ukrainian)">Telefon
-                            (Rosyjski / Ukraiński)</div>
+                        <div class="contact-label t-txt" data-pl="Telefon (Rosyjski / Ukraiński)" data-ru="Телефон (Русский / Украинский)" data-en="Phone (Russian / Ukrainian)">Telefon (Rosyjski / Ukraiński)</div>
                         <a href="tel:+48793521345" class="contact-val">+48 793 521 345</a>
                     </div>
                     <div class="contact-row">
@@ -1095,11 +986,8 @@
                         <a href="mailto:outletmiko@gmail.com" class="contact-val">outletmiko@gmail.com</a>
                     </div>
                     <div class="contact-row">
-                        <div class="contact-label t-txt" data-pl="Lokalizacja" data-ru="Локация"
-                            data-en="Location">Lokalizacja</div>
-                        <div class="contact-val t-txt" data-pl="Polska — wysyłka w całym kraju"
-                            data-ru="Польша — доставка по всей стране"
-                            data-en="Poland — nationwide delivery">Polska — wysyłka w całym kraju</div>
+                        <div class="contact-label t-txt" data-pl="Lokalizacja" data-ru="Локация" data-en="Location">Lokalizacja</div>
+                        <div class="contact-val t-txt" data-pl="Polska — wysyłka w całym kraju" data-ru="Польша — доставка по всей стране" data-en="Poland — nationwide delivery">Polska — wysyłka w całym kraju</div>
                     </div>
                     <div class="contact-row" style="margin-bottom:0;">
                         <div class="contact-label">Firma MIKO</div>
@@ -1109,19 +997,16 @@
 
                 <div>
                     <form id="orderForm" class="native-form">
-                        <h3 class="t-txt" data-pl="Szybkie zapytanie o ofertę" data-ru="Быстрый запрос предложения"
-                            data-en="Quick offer request" style="margin-bottom:16px;font-size:20px;">Szybkie zapytanie o
-                            ofertę</h3>
+                        <h3 class="t-txt" data-pl="Szybkie zapytanie o ofertę" data-ru="Быстрый запрос предложения" data-en="Quick offer request" style="margin-bottom:16px;font-size:20px;">
+                            Szybkie zapytanie o ofertę
+                        </h3>
 
-                        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"
-                            aria-hidden="true">
-                            <label for="hp_website">Website</label>
+                        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
                             <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off">
                         </div>
 
                         <div class="form-group">
-                            <input type="text" name="name" class="t-placeholder" data-pl="Imię" data-ru="Имя"
-                                data-en="Name" placeholder="Imię" required>
+                            <input type="text" name="name" class="t-placeholder" data-pl="Imię" data-ru="Имя" data-en="Name" placeholder="Imię" required>
                         </div>
 
                         <div class="form-group">
@@ -1130,34 +1015,23 @@
 
                         <div class="form-group">
                             <select name="pallet" id="f_pallet">
-                                <option value="" disabled selected class="t-txt" data-pl="Wybierz kategorię palet"
-                                    data-ru="Выберите категорию паллет" data-en="Choose pallet category">Wybierz kategorię
-                                    palet</option>
-                                <option value="Elektronika" class="t-txt" data-pl="Elektronika"
-                                    data-ru="Электроника" data-en="Electronics">Elektronika</option>
-                                <option value="AGD i Dom" class="t-txt" data-pl="AGD i Dom"
-                                    data-ru="Бытовая техника и дом" data-en="Appliances & Home">AGD i Dom</option>
-                                <option value="Narzędzia" class="t-txt" data-pl="Narzędzia" data-ru="Инструменты"
-                                    data-en="Tools">Narzędzia</option>
-                                <option value="Palety Mix" class="t-txt" data-pl="Palety Mix"
-                                    data-ru="Микс-паллеты" data-en="Mixed Pallets">Palety Mix</option>
+                                <option value="" disabled selected class="t-txt" data-pl="Wybierz kategorię palet" data-ru="Выберите категорию паллет" data-en="Choose pallet category">Wybierz kategorię palet</option>
+                                <option value="Ogród" class="t-txt" data-pl="Ogród (1 000 zł)" data-ru="Сад (1 000 PLN)" data-en="Garden (€230)">Ogród (1 000 zł)</option>
+                                <option value="Dom — Mix" class="t-txt" data-pl="Dom — Mix (1 400 zł)" data-ru="Дом — Микс (1 400 PLN)" data-en="Home — Mix (€325)">Dom — Mix (1 400 zł)</option>
+                                <option value="Elektronika" class="t-txt" data-pl="Elektronika (1 800 zł)" data-ru="Электроника (1 800 PLN)" data-en="Electronics (€415)">Elektronika (1 800 zł)</option>
+                                <option value="Palety Mix" class="t-txt" data-pl="Palety Mix (od 499 zł)" data-ru="Микс-паллеты (от 499 PLN)" data-en="Mixed Pallets (from €115)">Palety Mix (od 499 zł)</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <textarea name="message" rows="3" class="t-placeholder"
-                                data-pl="Wiadomość lub uwagi do zamówienia"
-                                data-ru="Сообщение или комментарий к заказу"
-                                data-en="Message or order notes"
-                                placeholder="Wiadomość lub uwagi do zamówienia"></textarea>
+                            <textarea name="message" rows="3" class="t-placeholder" data-pl="Wiadomość lub uwagi do zamówienia" data-ru="Сообщение или комментарий к заказу" data-en="Message or order notes" placeholder="Wiadomość lub uwagi do zamówienia"></textarea>
                         </div>
 
-                        <button type="submit" id="f_btn" class="btn-primary t-txt" data-pl="Wyślij zapytanie"
-                            data-ru="Отправить запрос" data-en="Send request" style="width:100%;">Wyślij
-                            zapytanie</button>
+                        <button type="submit" id="f_btn" class="btn-primary t-txt" data-pl="Wyślij zapytanie" data-ru="Отправить запрос" data-en="Send request" style="width:100%;">
+                            Wyślij zapytanie
+                        </button>
 
-                        <div id="formResult"
-                            style="margin-top: 15px; font-size: 13px; text-align: center; font-weight: 700;"></div>
+                        <div id="formResult" style="margin-top: 15px; font-size: 13px; text-align: center; font-weight: 700;"></div>
                     </form>
                 </div>
             </div>
@@ -1168,16 +1042,13 @@
         <div class="container">
             <div class="logo">AMAZON<span>PALETTY</span></div>
             <div class="footer-legal">Firma MIKO · NIP: 8911511229</div>
-            <div class="t-txt" data-ru="Оптовые поставки паллет Amazon — Польша"
-                data-pl="Hurtowe dostawy palet Amazon — Polska" data-en="Wholesale Amazon pallets — Poland">Hurtowe
-                dostawy palet Amazon — Polska</div>
-            <a href="oferta-detaliczna.html" class="footer-retail t-txt" data-pl="Oferta detaliczna →"
-                data-ru="Розничный каталог →" data-en="Retail offer →">Oferta detaliczna →</a>
+            <div class="t-txt" data-ru="Оптовые поставки паллет Amazon — Польша" data-pl="Hurtowe dostawy palet Amazon — Polska" data-en="Wholesale Amazon pallets — Poland">
+                Hurtowe dostawy palet Amazon — Polska
+            </div>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/intlTelInput.min.js"></script>
-
     <script>
         let currentLang = localStorage.getItem('site_lang') || 'pl';
         const navLinks = document.getElementById('nav-links');
@@ -1195,67 +1066,39 @@
         }
 
         const proofEvents = [
-            {
-                pl: 'Wczoraj <strong>12 kupujących</strong> złożyło zapytanie o palety Amazon',
-                ru: 'Вчера <strong>12 покупателей</strong> отправили запрос на паллеты Amazon',
-                en: 'Yesterday <strong>12 buyers</strong> requested Amazon pallet offers'
-            },
-            {
-                pl: 'Dostępna również <strong>Oferta detaliczna</strong> (BLIK / Przelew)',
-                ru: 'Также доступен <strong>розничный каталог</strong> (BLIK / перевод)',
-                en: '<strong>Retail offer</strong> is also available (BLIK / transfer)'
-            },
-            {
-                pl: 'Dziś wysłano <strong>4 partie palet</strong> na terenie Polski',
-                ru: 'Сегодня отправлено <strong>4 партии паллет</strong> по Польше',
-                en: '<strong>4 pallet shipments</strong> dispatched today across Poland'
-            },
-            {
-                pl: 'Ostatnie zapytanie: <strong>Paleta Mix</strong>',
-                ru: 'Последний запрос: <strong>Микс-паллета</strong>',
-                en: 'Latest inquiry: <strong>Mixed Pallet</strong>'
-            }
+            { pl: 'Wczoraj <strong>12 kupujących</strong> złożyło zapytanie o palety Amazon', ru: 'Вчера <strong>12 покупателей</strong> отправили запрос на паллеты Amazon', en: 'Yesterday <strong>12 buyers</strong> requested Amazon pallet offers' },
+            { pl: 'Dziś wysłano <strong>4 partie palet</strong> na terenie Polski', ru: 'Сегодня отправлено <strong>4 партии паллет</strong> по Польше', en: '<strong>4 pallet shipments</strong> dispatched today across Poland' },
+            { pl: 'Ostatnie zapytanie: <strong>Paleta Mix</strong>', ru: 'Последний запрос: <strong>Микс-паллета</strong>', en: 'Latest inquiry: <strong>Mixed Pallet</strong>' }
         ];
-
         let proofIdx = 0;
 
         function renderProof(lang) {
-            const proofEl = document.getElementById('proofText');
-            if (!proofEl) return;
+            const el = document.getElementById('proofText');
+            if (!el) return;
             const item = proofEvents[proofIdx % proofEvents.length];
-            proofEl.innerHTML = item[lang] || item.pl;
+            el.innerHTML = item[lang] || item.pl;
         }
 
-        setInterval(() => {
-            proofIdx++;
-            renderProof(currentLang || 'pl');
-        }, 4200);
+        setInterval(() => { proofIdx++; renderProof(currentLang); }, 4200);
 
         function setLang(lang) {
             currentLang = lang;
             localStorage.setItem('site_lang', lang);
+            document.documentElement.lang = lang;
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
-                const onclickAttr = btn.getAttribute('onclick') || '';
-                if (onclickAttr.includes(`'${lang}'`)) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+                const attr = btn.getAttribute('onclick') || '';
+                btn.classList.toggle('active', attr.includes(`'${lang}'`));
             });
 
             document.querySelectorAll('.t-txt, .t-nav').forEach(el => {
-                const newText = el.getAttribute(`data-${lang}`);
-                if (newText) {
-                    el.textContent = newText;
-                }
+                const val = el.getAttribute(`data-${lang}`);
+                if (val) el.textContent = val;
             });
 
             document.querySelectorAll('.t-placeholder').forEach(el => {
-                const newPlaceholder = el.getAttribute(`data-${lang}`);
-                if (newPlaceholder) {
-                    el.setAttribute('placeholder', newPlaceholder);
-                }
+                const val = el.getAttribute(`data-${lang}`);
+                if (val) el.setAttribute('placeholder', val);
             });
 
             renderProof(lang);
@@ -1263,8 +1106,7 @@
 
         const phoneInput = document.querySelector("#f_phone");
         let iti;
-
-        if (phoneInput) {
+        if (phoneInput && window.intlTelInput) {
             iti = window.intlTelInput(phoneInput, {
                 initialCountry: "pl",
                 preferredCountries: ["pl", "ua", "de", "lt"],
@@ -1272,18 +1114,6 @@
                 strictMode: true,
                 formatAsYouType: true,
                 utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/utils.js"
-            });
-
-            phoneInput.addEventListener('input', function () {
-                if (typeof window.intlTelInputUtils !== 'undefined') {
-                    const currentIso = iti.getSelectedCountryData().iso2;
-                    const cleanDigits = this.value.replace(/\D/g, '');
-                    this.value = window.intlTelInputUtils.formatNumber(
-                        cleanDigits,
-                        currentIso,
-                        window.intlTelInputUtils.numberFormat.NATIONAL
-                    );
-                }
             });
         }
 
@@ -1294,7 +1124,7 @@
         let lastSubmitAt = 0;
 
         const LEAD_ENDPOINT = '/api/lead';
-        const CLIENT_EMAIL = 'Ermermerm09@gmail.com';
+        const CLIENT_EMAIL = 'outletmiko@gmail.com';
 
         if (orderForm) {
             orderForm.addEventListener('submit', async (e) => {
@@ -1304,94 +1134,60 @@
 
                 if (now - lastSubmitAt < 15000) {
                     formResult.style.color = "#ff4d4d";
-                    formResult.textContent = lang === 'ru'
-                        ? "Подождите несколько секунд перед повторной отправкой."
-                        : (lang === 'en' ? "Please wait a few seconds before sending again." : "Odczekaj kilka sekund przed ponownym wysłaniem.");
+                    formResult.textContent = lang === 'ru' ? "Подождите несколько секунд." : "Odczekaj kilka sekund.";
                     return;
                 }
 
                 const formData = new FormData(orderForm);
                 const honeypot = String(formData.get('website') || '').trim();
-
                 if (honeypot) {
-                    lastSubmitAt = now;
-                    formResult.style.color = "var(--status-green)";
-                    formResult.textContent = lang === 'ru'
-                        ? "Спасибо! Заявка отправлена."
-                        : (lang === 'en' ? "Thank you! Request sent." : "Dziękujemy! Zapytanie zostało wysłane.");
                     orderForm.reset();
                     return;
                 }
 
-                if (typeof iti !== 'undefined' && !iti.isValidNumber()) {
+                if (iti && !iti.isValidNumber()) {
                     formResult.style.color = "#ff4d4d";
-                    formResult.textContent = lang === 'ru'
-                        ? "Неверный номер телефона"
-                        : (lang === 'en' ? "Invalid phone number" : "Nieprawidłowy numer telefonu");
+                    formResult.textContent = lang === 'ru' ? "Неверный номер телефона" : "Nieprawidłowy numer telefonu";
                     return;
                 }
 
                 submitBtn.disabled = true;
                 formResult.style.color = "var(--text)";
-                formResult.textContent = lang === 'ru'
-                    ? "Отправка..."
-                    : (lang === 'en' ? "Sending..." : "Wysyłanie...");
+                formResult.textContent = lang === 'ru' ? "Отправка..." : "Wysyłanie...";
 
-                const phone = (typeof iti !== 'undefined') ? iti.getNumber() : formData.get('phone');
-                const name = (formData.get('name') || '').trim();
+                const phone = iti ? iti.getNumber() : formData.get('phone');
+                const name = String(formData.get('name') || '').trim();
                 const pallet = formData.get('pallet') || 'Nie wybrano';
-                const message = (formData.get('message') || '').trim() || 'Brak / Нет';
-                const elapsedMs = now - formRenderedAt;
+                const message = String(formData.get('message') || '').trim() || 'Brak';
 
                 try {
-                    const tgResponse = await fetch(LEAD_ENDPOINT, {
+                    const res = await fetch(LEAD_ENDPOINT, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            name,
-                            phone,
-                            pallet,
+                            name, phone, pallet,
                             orderType: 'oferta_hurtowa',
-                            message,
-                            lang,
+                            message, lang,
                             website: honeypot,
-                            elapsedMs
+                            elapsedMs: now - formRenderedAt
                         })
                     });
-
-                    const tgData = await tgResponse.json().catch(() => ({}));
-                    if (!tgResponse.ok || !tgData.ok) {
-                        throw new Error(tgData.error || "Telegram proxy error");
-                    }
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) throw new Error(data.error || 'Error');
 
                     lastSubmitAt = Date.now();
-
                     fetch(`https://formsubmit.co/ajax/${CLIENT_EMAIL}`, {
                         method: "POST",
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            _subject: "Nowy lead - PaletyMix",
-                            Imię: name,
-                            Telefon: phone,
-                            Kategoria: pallet,
-                            Wiadomość: message
-                        })
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({ _subject: "Nowy lead - AMAZONPALETTY", Imię: name, Telefon: phone, Kategoria: pallet, Wiadomość: message })
                     }).catch(() => {});
 
                     formResult.style.color = "var(--status-green)";
-                    formResult.textContent = lang === 'ru'
-                        ? "Спасибо! Заявка отправлена."
-                        : (lang === 'en' ? "Thank you! Request sent." : "Dziękujemy! Zapytanie zostało wysłane.");
+                    formResult.textContent = lang === 'ru' ? "Спасибо! Заявка отправлена." : "Dziękujemy! Zapytanie zostało wysłane.";
                     orderForm.reset();
-                } catch (error) {
-                    console.error(error);
+                } catch {
                     formResult.style.color = "#ff4d4d";
-                    formResult.textContent = lang === 'ru'
-                        ? "Ошибка отправки. Попробуйте ещё раз."
-                        : (lang === 'en' ? "Send error. Please try again." : "Błąd wysyłania. Spróbuj ponownie.");
+                    formResult.textContent = lang === 'ru' ? "Ошибка отправки." : "Błąd wysyłania.";
                 } finally {
                     submitBtn.disabled = false;
                 }
