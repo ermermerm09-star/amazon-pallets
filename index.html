@@ -830,6 +830,24 @@
             color: var(--text);
         }
 
+        .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer a.footer-policy {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+footer a.footer-policy:hover {
+    color: var(--accent);
+}
+
         @media(max-width: 1160px) {
             :root { --side-pad: 20px; }
             nav { position: fixed; top: 0; left: 0; width: 100%; }
@@ -1280,15 +1298,26 @@
         </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <div class="logo">AMAZON<span>PALETTY</span></div>
-            <div class="footer-legal">Firma MIKO · NIP: 8911511229</div>
-            <div class="t-txt" data-ru="Оптовые поставки паллет Amazon — Польша" data-pl="Hurtowe dostawy palet Amazon — Polska" data-en="Wholesale Amazon pallets — Poland">
-                Hurtowe dostawy palet Amazon — Polska
-            </div>
+   <footer>
+    <div class="container">
+        <div class="footer-legal">
+            MIKO Wojciech Mikołajczyk · NIP: 8911511229 · © 2026
         </div>
-    </footer>
+
+        <div class="footer-links">
+            <a href="oferta-detaliczna.html" class="footer-retail t-txt"
+               data-pl="Oferta detaliczna"
+               data-ru="Розничный каталог"
+               data-en="Retail offer">Oferta detaliczna</a>
+
+            <a href="polityka-prywatnosci.html" class="footer-policy t-txt"
+               data-pl="Polityka prywatności"
+               data-ru="Политика конфиденциальности"
+               data-en="Privacy Policy">Polityka prywatności</a>
+        </div>
+    </div>
+</footer>
+
 
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/intlTelInput.min.js"></script>
     <script>
