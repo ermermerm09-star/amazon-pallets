@@ -830,22 +830,28 @@
             color: var(--text);
         }
 
-        .footer-links {
+     .footer-links {
     display: flex;
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
 }
 
+footer a.footer-retail {
+    color: var(--accent) !important;
+    text-decoration: none;
+    font-weight: 700;
+}
+
 footer a.footer-policy {
-    color: var(--muted);
+    color: var(--muted) !important;
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s;
 }
 
 footer a.footer-policy:hover {
-    color: var(--accent);
+    color: var(--accent) !important;
 }
 
         @media(max-width: 1160px) {
