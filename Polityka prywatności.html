@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polityka prywatności — AMAZONPALETTY | paletymix.pro</title>
+    <meta name="description"
+        content="Polityka prywatności serwisu paletymix.pro — MIKO Wojciech Mikołajczyk (NIP: 8911511229). Informacje o przetwarzaniu danych osobowych zgodnie z RODO, plikach cookies oraz usuwaniu danych (Meta).">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.paletymix.pro/polityka-prywatnosci.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --card: #1e1e1e;
+            --border: #2b2b2b;
+            --accent: #e8ff00;
+            --status-green: #00e676;
+            --text: #f0f0f0;
+            --muted: #a3a3a3;
+            --container-max: 1220px;
+            --side-pad: 40px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding-left: var(--side-pad);
+            padding-right: var(--side-pad);
+            width: 100%;
+        }
+
+        /* NAV */
+        nav {
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.97);
+            backdrop-filter: blur(8px);
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            z-index: 3100;
+            position: relative;
+            flex-shrink: 0;
+            white-space: nowrap;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .contact-info-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-mini a {
+            font-size: 11px;
+            color: var(--text);
+            white-space: nowrap;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info-mini a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info-mini a span {
+            color: var(--muted);
+            margin-right: 5px;
+            font-weight: 800;
+        }
+
+        .lang-switcher-wrap {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .lang-switcher-wrap .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            transition: all 0.2s;
+        }
+
+        .lang-switcher-wrap .lang-btn:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .lang-switcher-wrap .lang-btn.active {
+            background: var(--card);
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            align-items: center;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .nav-links li {
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-retail-link {
+            color: var(--muted) !important;
+            padding: 7px 4px;
+            transition: color 0.2s;
+        }
+
+        .nav-retail-link:hover {
+            color: var(--accent) !important;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: #000 !important;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-weight: 800 !important;
+            font-size: 12px !important;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.9;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 3100;
+            position: relative;
+            flex-shrink: 0;
+            background: transparent;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s ease-in-out;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .mobile-menu-footer {
+            display: none;
+        }
+
+        /* POLICY HERO */
+        .policy-hero {
+            padding: 68px 0 48px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at top right, rgba(232, 255, 0, 0.04), transparent 45%);
+        }
+
+        .policy-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb:hover {
+            color: var(--accent);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            max-width: 100%;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--status-green);
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 900;
+            line-height: 1.06;
+            letter-spacing: -1.2px;
+            margin-bottom: 18px;
+            color: var(--text);
+        }
+
+        h1 .hl {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 740px;
+            margin-bottom: 24px;
+        }
+
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .meta-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .meta-chip strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .toc-links a span {
+            color: var(--accent);
+            margin-right: 4px;
+        }
+
+        /* CONTENT */
+        main {
+            padding: 52px 0 72px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .policy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .policy-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 30px 32px;
+            scroll-margin-top: 96px;
+        }
+
+        .policy-card-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sec-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 8px;
+            border-radius: 6px;
+            background: rgba(232, 255, 0, 0.08);
+            border: 1px solid rgba(232, 255, 0, 0.28);
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .policy-card h2 {
+            font-size: clamp(18px, 2.3vw, 22px);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+            color: var(--text);
+        }
+
+        .policy-card p {
+            font-size: 14.5px;
+            color: #d4d4d4;
+            line-height: 1.72;
+            margin-bottom: 12px;
+        }
+
+        .policy-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .policy-card li {
+            position: relative;
+            padding-left: 22px;
+            font-size: 14.5px;
+            color: #d4d4d4;
+            line-height: 1.65;
+        }
+
+        .policy-card li::before {
+            content: "▪";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            color: var(--accent);
+            font-weight: 900;
+        }
+
+        .inline-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(232, 255, 0, 0.35);
+            transition: opacity 0.2s, border-color 0.2s;
+            word-break: break-word;
+        }
+
+        .inline-link:hover {
+            border-bottom-color: var(--accent);
+            opacity: 0.9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .info-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        a.info-value:hover {
+            color: var(--accent);
+        }
+
+        .callout-deletion {
+            margin-top: 16px;
+            background: rgba(232, 255, 0, 0.05);
+            border: 1px solid rgba(232, 255, 0, 0.28);
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+
+        .callout-deletion-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .callout-deletion p {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 0;
+        }
+
+        .bottom-actions {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px 26px;
+        }
+
+        .bottom-actions p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            padding: 12px 22px;
+            border-radius: 5px;
+            font-weight: 800;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 32px 0;
+        }
+
+        footer .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .footer-legal {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+
+        footer a.footer-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        footer a.footer-link:hover {
+            color: var(--accent);
+        }
+
+        footer a.footer-retail {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media(max-width: 1160px) {
+            :root {
+                --side-pad: 20px;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+            }
+
+            nav .container {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                transition: right 0.35s ease;
+                z-index: 2000;
+                padding: 80px 20px 20px;
+                margin: 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 20px;
+                font-weight: 800;
+                color: var(--text);
+                display: block;
+                text-align: center;
+                width: 100%;
+            }
+
+            .nav-links a.nav-cta {
+                width: auto;
+                min-width: 240px;
+                padding: 12px 24px;
+            }
+
+            .contact-info-mini,
+            .lang-switcher-wrap {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu-footer {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                margin-top: auto;
+                width: 100%;
+                padding-bottom: 30px;
+            }
+
+            .mobile-langs {
+                display: flex;
+                gap: 15px;
+            }
+
+            .mobile-langs .lang-btn {
+                background: transparent;
+                border: 1px solid var(--border);
+                color: var(--muted);
+                padding: 8px 16px;
+                border-radius: 30px;
+                font-size: 14px;
+                font-weight: 800;
+                cursor: pointer;
+            }
+
+            .mobile-langs .lang-btn.active {
+                background: var(--card);
+                color: var(--text);
+                border-color: var(--accent);
+            }
+
+            .mobile-phones {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .mobile-phones a {
+                color: var(--muted);
+                font-size: 16px;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .mobile-phones span {
+                color: var(--accent);
+                font-weight: 800;
+                margin-right: 8px;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+                background: var(--accent);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+                background: var(--accent);
+            }
+
+            .policy-hero {
+                padding-top: 106px;
+                padding-bottom: 36px;
+            }
+
+            main {
+                padding: 36px 0 56px;
+            }
+        }
+
+        @media(max-width: 640px) {
+            .policy-card {
+                padding: 22px 18px;
+            }
+
+            .bottom-actions {
+                padding: 18px;
+            }
+
+            .btn-group {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <a href="index.html" class="logo">AMAZON<span>PALETTY</span></a>
+
+                <div class="contact-info-mini">
+                    <a href="tel:+48696526921"><span>PL</span>+48 696 526 921</a>
+                    <a href="tel:+48793521345"><span>RU</span>+48 793 521 345</a>
+                </div>
+
+                <div class="lang-switcher-wrap" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="pl" onclick="setLang('pl')">PL</button>
+                    <button type="button" class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+                </div>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="t-nav" data-pl="STRONA GŁÓWNA" data-ru="ГЛАВНАЯ" data-en="HOME"
+                        onclick="closeMenu()">STRONA GŁÓWNA</a></li>
+                <li><a href="index.html#oferta" class="t-nav" data-pl="OFERTA HURTOWA" data-ru="ОПТОВЫЕ ПАЛЛЕТЫ"
+                        data-en="WHOLESALE" onclick="closeMenu()">OFERTA HURTOWA</a></li>
+                <li><a href="oferta-detaliczna.html" class="t-nav nav-retail-link" data-pl="OFERTA DETALICZNA"
+                        data-ru="РОЗНИЦА" data-en="RETAIL" onclick="closeMenu()">OFERTA DETALICZNA</a></li>
+                <li><a href="index.html#kontakt" class="t-nav" data-pl="KONTAKT" data-ru="КОНТАКТ" data-en="CONTACT"
+                        onclick="closeMenu()">KONTAKT</a></li>
+                <li><a href="index.html#zamow" class="nav-cta t-nav" data-pl="ZAMÓW" data-ru="ЗАКАЗАТЬ" data-en="ORDER"
+                        onclick="closeMenu()">ZAMÓW</a></li>
+
+                <li class="mobile-menu-footer">
+                    <div class="mobile-langs">
+                        <button type="button" class="lang-btn active" data-lang="pl" onclick="setLang('pl')">PL</button>
+                        <button type="button" class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+                        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+                    </div>
+                    <div class="mobile-phones">
+                        <a href="tel:+48696526921"><span>PL</span>+48 696 526 921</a>
+                        <a href="tel:+48793521345"><span>RU</span>+48 793 521 345</a>
+                    </div>
+                </li>
+            </ul>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"
+                onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <header class="policy-hero">
+        <div class="container">
+            <div class="policy-wrap">
+                <a href="index.html" class="breadcrumb t-txt"
+                    data-pl="← Wróć na stronę główną paletymix.pro"
+                    data-ru="← Вернуться на главную paletymix.pro"
+                    data-en="← Back to paletymix.pro homepage">← Wróć na stronę główną paletymix.pro</a>
+
+                <div>
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        <span class="t-txt" data-pl="Dokument prawny · RODO / GDPR"
+                            data-ru="Правовой документ · RODO / GDPR"
+                            data-en="Legal notice · GDPR / RODO">Dokument prawny · RODO / GDPR</span>
+                    </div>
+                </div>
+
+                <h1>
+                    <span class="t-txt" data-pl="Polityka" data-ru="Политика" data-en="Privacy">Polityka</span>
+                    <span class="hl t-txt" data-pl="prywatności." data-ru="конфиденциальности."
+                        data-en="policy.">prywatności.</span>
+                </h1>
+
+                <p class="hero-sub t-txt"
+                    data-pl="Niniejszy dokument określa zasady przetwarzania i ochrony danych osobowych oraz wykorzystywania plików cookies w serwisie internetowym https://www.paletymix.pro/ oraz na powiązanych profilach w mediach społecznościowych."
+                    data-ru="Настоящий документ определяет порядок обработки и защиты персональных данных, а также использования файлов cookies на сайте https://www.paletymix.pro/ и на связанных страницах в социальных сетях."
+                    data-en="This document sets out the rules for processing and protecting personal data and using cookies on https://www.paletymix.pro/ and associated social media profiles.">
+                    Niniejszy dokument określa zasady przetwarzania i ochrony danych osobowych oraz wykorzystywania
+                    plików cookies w serwisie internetowym https://www.paletymix.pro/ oraz na powiązanych profilach w
+                    mediach społecznościowych.
+                </p>
+
+                <div class="meta-strip">
+                    <div class="meta-chip"><strong class="t-txt" data-pl="Serwis:" data-ru="Сайт:"
+                            data-en="Website:">Serwis:</strong> https://www.paletymix.pro/</div>
+                    <div class="meta-chip"><strong class="t-txt" data-pl="Administrator:" data-ru="Администратор:"
+                            data-en="Controller:">Administrator:</strong> MIKO Wojciech Mikołajczyk</div>
+                    <div class="meta-chip"><strong>NIP:</strong> 8911511229</div>
+                    <div class="meta-chip"><strong class="t-txt" data-pl="Aktualizacja:" data-ru="Обновлено:"
+                            data-en="Updated:">Aktualizacja:</strong> 2026</div>
+                </div>
+
+                <div class="toc-links" aria-label="Spis treści">
+                    <a href="#s1"><span>01</span><span class="t-txt" data-pl="Postanowienia ogólne"
+                            data-ru="Общие положения" data-en="General provisions">Postanowienia ogólne</span></a>
+                    <a href="#s2"><span>02</span><span class="t-txt" data-pl="Administrator" data-ru="Администратор"
+                            data-en="Data controller">Administrator</span></a>
+                    <a href="#s3"><span>03</span><span class="t-txt" data-pl="Zakres i cel" data-ru="Цели обработки"
+                            data-en="Scope & purpose">Zakres i cel</span></a>
+                    <a href="#s4"><span>04</span><span class="t-txt" data-pl="Okres przechowywania"
+                            data-ru="Срок хранения" data-en="Retention">Okres przechowywania</span></a>
+                    <a href="#s5"><span>05</span><span class="t-txt" data-pl="Udostępnianie" data-ru="Передача данных"
+                            data-en="Data sharing">Udostępnianie</span></a>
+                    <a href="#s6"><span>06</span><span class="t-txt" data-pl="Cookies" data-ru="Cookies"
+                            data-en="Cookies">Cookies</span></a>
+                    <a href="#s7"><span>07</span><span class="t-txt" data-pl="Prawa Użytkownika"
+                            data-ru="Права пользователя" data-en="Your rights">Prawa Użytkownika</span></a>
+                    <a href="#s8"><span>08</span><span class="t-txt" data-pl="Usuwanie danych"
+                            data-ru="Удаление данных" data-en="Data deletion">Usuwanie danych</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="policy-wrap policy-list">
+
+                <!-- 1 -->
+                <article class="policy-card" id="s1">
+                    <div class="policy-card-head">
+                        <span class="sec-num">01</span>
+                        <h2 class="t-txt" data-pl="Postanowienia ogólne" data-ru="Общие положения"
+                            data-en="General provisions">Postanowienia ogólne</h2>
+                    </div>
+                    <p>
+                        <span class="t-txt"
+                            data-pl="Niniejsza Polityka prywatności określa zasady przetwarzania i ochrony danych osobowych przekazywanych przez Użytkowników w związku z korzystaniem z serwisu internetowego "
+                            data-ru="Настоящая Политика конфиденциальности определяет правила обработки и защиты персональных данных, предоставляемых Пользователями при использовании веб-сайта "
+                            data-en="This Privacy Policy outlines the rules for processing and protecting personal data provided by Users when using the website ">Niniejsza
+                            Polityka prywatności określa zasady przetwarzania i ochrony danych osobowych przekazywanych
+                            przez Użytkowników w związku z korzystaniem z serwisu internetowego </span>
+                        <a href="https://www.paletymix.pro/" class="inline-link">https://www.paletymix.pro/</a>
+                        <span class="t-txt"
+                            data-pl=" oraz powiązanych profili w mediach społecznościowych (Facebook, Instagram)."
+                            data-ru=", а также связанных страниц в социальных сетях (Facebook, Instagram)."
+                            data-en=" and associated social media profiles (Facebook, Instagram)."> oraz powiązanych
+                            profili w mediach społecznościowych (Facebook, Instagram).</span>
+                    </p>
+                    <p class="t-txt"
+                        data-pl="Dane osobowe przetwarzane są zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO) oraz obowiązującymi przepisami prawa polskiego."
+                        data-ru="Персональные данные обрабатываются в соответствии с Регламентом Европейского парламента и Совета (ЕС) 2016/679 от 27 апреля 2016 г. (RODO / GDPR) и действующим законодательством Республики Польша."
+                        data-en="Personal data is processed in accordance with Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 (GDPR / RODO) and applicable Polish law.">
+                        Dane osobowe przetwarzane są zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE)
+                        2016/679 z dnia 27 kwietnia 2016 r. (RODO) oraz obowiązującymi przepisami prawa polskiego.
+                    </p>
+                </article>
+
+                <!-- 2 -->
+                <article class="policy-card" id="s2">
+                    <div class="policy-card-head">
+                        <span class="sec-num">02</span>
+                        <h2 class="t-txt" data-pl="Administrator danych" data-ru="Администратор данных"
+                            data-en="Data controller">Administrator danych</h2>
+                    </div>
+                    <p class="t-txt"
+                        data-pl="Administratorem Twoich danych osobowych jest:"
+                        data-ru="Администратором ваших персональных данных является:"
+                        data-en="The controller of your personal data is:">
+                        Administratorem Twoich danych osobowych jest:
+                    </p>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label t-txt" data-pl="Nazwa firmy" data-ru="Название компании"
+                                data-en="Company name">Nazwa firmy</div>
+                            <div class="info-value">MIKO Wojciech Mikołajczyk</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">NIP</div>
+                            <div class="info-value">8911511229</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">E-mail</div>
+                            <a href="mailto:outletmiko@gmail.com" class="info-value">outletmiko@gmail.com</a>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label t-txt" data-pl="Telefon" data-ru="Телефон" data-en="Phone">Telefon
+                            </div>
+                            <a href="tel:+48696526921" class="info-value">+48 696 526 921</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="policy-card" id="s3">
+                    <div class="policy-card-head">
+                        <span class="sec-num">03</span>
+                        <h2 class="t-txt" data-pl="Zakres i cel przetwarzania danych"
+                            data-ru="Объём и цели обработки данных" data-en="Scope and purpose of processing">Zakres i
+                            cel przetwarzania danych</h2>
+                    </div>
+                    <p class="t-txt"
+                        data-pl="Przetwarzamy wyłącznie dane niezbędne do realizacji kontaktu, obsługi zapytań ofertowych, zamówień oraz prowadzenia profili w mediach społecznościowych:"
+                        data-ru="Мы обрабатываем только данные, необходимые для связи, обработки коммерческих запросов, заказов и ведения профилей в социальных сетях:"
+                        data-en="We process only the data necessary to communicate with you, handle inquiries and orders, and operate our social media profiles:">
+                        Przetwarzamy wyłącznie dane niezbędne do realizacji kontaktu, obsługi zapytań ofertowych,
+                        zamówień oraz prowadzenia profili w mediach społecznościowych:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong class="t-txt" data-pl="Obsługa zapytań i korespondencji"
+                                data-ru="Обработка запросов и переписки"
+                                data-en="Handling inquiries and correspondence">Obsługa zapytań i korespondencji</strong>
+                            <span class="t-txt"
+                                data-pl=" (imię, numer telefonu, adres e-mail, treść wiadomości) — na podstawie art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes administratora polegający na udzieleniu odpowiedzi na zapytanie)."
+                                data-ru=" (имя, номер телефона, адрес e-mail, текст сообщения) — на основании ст. 6 ч. 1 п. f RODO (законный интерес администратора, заключающийся в ответе на обращение)."
+                                data-en=" (name, phone number, email address, message content) — pursuant to Art. 6(1)(f) GDPR (legitimate interest in responding to inquiries).">
+                                (imię, numer telefonu, adres e-mail, treść wiadomości) — na podstawie art. 6 ust. 1 lit.
+                                f RODO (prawnie uzasadniony interes administratora polegający na udzieleniu odpowiedzi na
+                                zapytanie).</span>
+                        </li>
+                        <li>
+                            <strong class="t-txt" data-pl="Realizacja zamówień i zawarcie umowy"
+                                data-ru="Выполнение заказов и заключение договора"
+                                data-en="Order fulfillment and contract performance">Realizacja zamówień i zawarcie
+                                umowy</strong>
+                            <span class="t-txt"
+                                data-pl=" — na podstawie art. 6 ust. 1 lit. b RODO (niezbędność do wykonania umowy lub podjęcia działań przed jej zawarciem)."
+                                data-ru=" — на основании ст. 6 ч. 1 п. b RODO (необходимость для исполнения договора или принятия мер до его заключения)."
+                                data-en=" — pursuant to Art. 6(1)(b) GDPR (necessity to perform a contract or take steps prior to entering into one).">
+                                — na podstawie art. 6 ust. 1 lit. b RODO (niezbędność do wykonania umowy lub podjęcia
+                                działań przed jej zawarciem).</span>
+                        </li>
+                        <li>
+                            <strong class="t-txt" data-pl="Obowiązki prawne i księgowe"
+                                data-ru="Юридические и бухгалтерские обязательства"
+                                data-en="Legal and accounting obligations">Obowiązki prawne i księgowe</strong>
+                            <span class="t-txt"
+                                data-pl=" — na podstawie art. 6 ust. 1 lit. c RODO (wypełnienie obowiązku prawnego ciążącego na administratorze, w tym obowiązków podatkowych i rachunkowych)."
+                                data-ru=" — на основании ст. 6 ч. 1 п. c RODO (исполнение юридической обязанности администратора, включая налоговый и бухгалтерский учёт)."
+                                data-en=" — pursuant to Art. 6(1)(c) GDPR (compliance with a legal obligation, including tax and accounting duties).">
+                                — na podstawie art. 6 ust. 1 lit. c RODO (wypełnienie obowiązku prawnego ciążącego na
+                                administratorze, w tym obowiązków podatkowych i rachunkowych).</span>
+                        </li>
+                        <li>
+                            <strong class="t-txt" data-pl="Profile w mediach społecznościowych (Facebook, Instagram)"
+                                data-ru="Страницы в социальных сетях (Facebook, Instagram)"
+                                data-en="Social media profiles (Facebook, Instagram)">Profile w mediach
+                                społecznościowych (Facebook, Instagram)</strong>
+                            <span class="t-txt"
+                                data-pl=" — w związku z prowadzeniem profili, publikowaniem treści, komunikacją z odbiorcami oraz analizą anonimowych statystyk odwiedzin i zaangażowania udostępnianych przez Meta Platforms (art. 6 ust. 1 lit. f RODO)."
+                                data-ru=" — в связи с ведением страниц, публикацией контента, общением с аудиторией и анализом обезличенной статистики посещений и вовлечённости, предоставляемой Meta Platforms (ст. 6 ч. 1 п. f RODO)."
+                                data-en=" — for operating our pages, publishing content, communicating with followers, and reviewing anonymized page insights and engagement statistics provided by Meta Platforms (Art. 6(1)(f) GDPR).">
+                                — w związku z prowadzeniem profili, publikowaniem treści, komunikacją z odbiorcami oraz
+                                analizą anonimowych statystyk odwiedzin i zaangażowania udostępnianych przez Meta
+                                Platforms (art. 6 ust. 1 lit. f RODO).</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- 4 -->
+                <article class="policy-card" id="s4">
+                    <div class="policy-card-head">
+                        <span class="sec-num">04</span>
+                        <h2 class="t-txt" data-pl="Okres przechowywania danych" data-ru="Срок хранения данных"
+                            data-en="Data retention period">Okres przechowywania danych</h2>
+                    </div>
+                    <p class="t-txt"
+                        data-pl="Dane osobowe przechowywane są wyłącznie przez okres niezbędny do realizacji celu, dla którego zostały zebrane:"
+                        data-ru="Персональные данные хранятся исключительно в течение срока, необходимого для достижения цели их сбора:"
+                        data-en="Personal data is stored only for as long as necessary to fulfill the purpose for which it was collected:">
+                        Dane osobowe przechowywane są wyłącznie przez okres niezbędny do realizacji celu, dla którego
+                        zostały zebrane:
+                    </p>
+                    <ul>
+                        <li class="t-txt"
+                            data-pl="w przypadku zapytań i korespondencji — przez czas trwania kontaktu oraz ewentualnego dochodzenia lub obrony przed roszczeniami;"
+                            data-ru="для запросов и переписки — на период ведения диалога, а также возможного предъявления или защиты от претензий;"
+                            data-en="for inquiries and correspondence — for the duration of communication and any potential establishment, exercise, or defense of legal claims;">
+                            w przypadku zapytań i korespondencji — przez czas trwania kontaktu oraz ewentualnego
+                            dochodzenia lub obrony przed roszczeniami;</li>
+                        <li class="t-txt"
+                            data-pl="w przypadku zawartych umów i dokumentów sprzedaży — przez okres wymagany obowiązującymi przepisami prawa podatkowego i rachunkowego;"
+                            data-ru="для заключённых договоров и расчётных документов — в течение срока, установленного действующим налоговым и бухгалтерским законодательством;"
+                            data-en="for concluded contracts and sales documents — for the period required by applicable tax and accounting laws;">
+                            w przypadku zawartych umów i dokumentów sprzedaży — przez okres wymagany obowiązującymi
+                            przepisami prawa podatkowego i rachunkowego;</li>
+                        <li class="t-txt"
+                            data-pl="w przypadku interakcji na profilach Facebook i Instagram — zgodnie z zasadami przechowywania danych stosowanymi przez Meta Platforms."
+                            data-ru="для взаимодействий на страницах Facebook и Instagram — в соответствии с правилами хранения данных, применяемыми Meta Platforms."
+                            data-en="for interactions on Facebook and Instagram — in accordance with the retention policies applied by Meta Platforms.">
+                            w przypadku interakcji na profilach Facebook i Instagram — zgodnie z zasadami przechowywania
+                            danych stosowanymi przez Meta Platforms.</li>
+                    </ul>
+                </article>
+
+                <!-- 5 -->
+                <article class="policy-card" id="s5">
+                    <div class="policy-card-head">
+                        <span class="sec-num">05</span>
+                        <h2 class="t-txt" data-pl="Udostępnianie danych" data-ru="Передача данных третьим лицам"
+                            data-en="Data sharing">Udostępnianie danych</h2>
+                    </div>
+                    <p class="t-txt"
+                        data-pl="Dane osobowe nie są sprzedawane podmiotom trzecim. Mogą być przekazywane wyłącznie podmiotom wspierającym realizację usług w niezbędnym zakresie:"
+                        data-ru="Персональные данные не продаются третьим лицам. Они могут передаваться исключительно партнёрам, обеспечивающим оказание услуг в необходимом объёме:"
+                        data-en="Personal data is never sold to third parties. It may be shared strictly as necessary with service providers supporting our operations:">
+                        Dane osobowe nie są sprzedawane podmiotom trzecim. Mogą być przekazywane wyłącznie podmiotom
+                        wspierającym realizację usług w niezbędnym zakresie:
+                    </p>
+                    <ul>
+                        <li class="t-txt"
+                            data-pl="dostawcom usług hostingu, infrastruktury technicznej i narzędzi IT zapewniających działanie serwisu;"
+                            data-ru="провайдерам хостинга, технической инфраструктуры и ИТ-инструментов, обеспечивающих работу сайта;"
+                            data-en="hosting providers, technical infrastructure, and IT tools supporting the operation of the website;">
+                            dostawcom usług hostingu, infrastruktury technicznej i narzędzi IT zapewniających działanie
+                            serwisu;</li>
+                        <li class="t-txt"
+                            data-pl="firmom kurierskim i przewozowym w celu realizacji dostawy zamówionego towaru;"
+                            data-ru="курьерским и транспортным компаниям для доставки заказанного товара;"
+                            data-en="courier and shipping companies to deliver ordered goods;">
+                            firmom kurierskim i przewozowym w celu realizacji dostawy zamówionego towaru;</li>
+                        <li class="t-txt"
+                            data-pl="podmiotom obsługującym rozliczenia i księgowość oraz organom publicznym, jeżeli obowiązek taki wynika z przepisów prawa;"
+                            data-ru="организациям, ведущим расчёты и бухгалтерию, а также государственным органам, если это предусмотрено законом;"
+                            data-en="accounting and billing providers, as well as public authorities where required by law;">
+                            podmiotom obsługującym rozliczenia i księgowość oraz organom publicznym, jeżeli obowiązek
+                            taki wynika z przepisów prawa;</li>
+                        <li class="t-txt"
+                            data-pl="platformom społecznościowym Meta Platforms (Facebook, Instagram) w zakresie publikacji treści oraz korzystania z ich funkcji i statystyk."
+                            data-ru="платформам социальных сетей Meta Platforms (Facebook, Instagram) в рамках публикации контента и использования их функций и статистики."
+                            data-en="Meta Platforms (Facebook, Instagram) in connection with content publishing and use of platform features and analytics.">
+                            platformom społecznościowym Meta Platforms (Facebook, Instagram) w zakresie publikacji
+                            treści oraz korzystania z ich funkcji i statystyk.</li>
+                    </ul>
+                </article>
+
+                <!-- 6 -->
+                <article class="policy-card" id="s6">
+                    <div class="policy-card-head">
+                        <span class="sec-num">06</span>
+                        <h2 class="t-txt" data-pl="Pliki cookies" data-ru="Файлы cookies" data-en="Cookies">Pliki
+                            cookies</h2>
+                    </div>
+                    <p class="t-txt"
+                        data-pl="Serwis https://www.paletymix.pro/ może wykorzystywać pliki cookies oraz pamięć lokalną przeglądarki (localStorage) w celu zapewnienia prawidłowego działania strony, zapamiętania wybranego języka (PL / RU / EN) oraz poprawy wygody korzystania z serwisu."
+                        data-ru="Сайт https://www.paletymix.pro/ может использовать файлы cookies и локальное хранилище браузера (localStorage) для корректной работы сайта, сохранения выбранного языка (PL / RU / EN) и повышения удобства использования."
+                        data-en="The website https://www.paletymix.pro/ may use cookies and browser local storage (localStorage) to ensure proper operation, remember your selected language (PL / RU / EN), and improve user experience.">
+                        Serwis https://www.paletymix.pro/ może wykorzystywać pliki cookies oraz pamięć lokalną
+                        przeglądarki (localStorage) w celu zapewnienia prawidłowego działania strony, zapamiętania
+                        wybranego języka (PL / RU / EN) oraz poprawy wygody korzystania z serwisu.
+                    </p>
+                    <p class="t-txt"
+                        data-pl="Użytkownik może w każdej chwili samodzielnie zarządzać plikami cookies lub zablokować ich zapisywanie w ustawieniach swojej przeglądarki internetowej. Ograniczenie stosowania cookies może wpłynąć na niektóre funkcje strony."
+                        data-ru="Пользователь может в любой момент самостоятельно управлять файлами cookies или отключить их сохранение в настройках своего браузера. Ограничение использования cookies может повлиять на отдельные функции сайта."
+                        data-en="You may manage or disable cookies at any time in your web browser settings. Restricting cookies may affect certain features of the website.">
+                        Użytkownik może w każdej chwili samodzielnie zarządzać plikami cookies lub zablokować ich
+                        zapisywanie w ustawieniach swojej przeglądarki internetowej. Ograniczenie stosowania cookies
+                        może wpłynąć na niektóre funkcje strony.
+                    </p>
+                </article>
+
+                <!-- 7 -->
+                <article class="policy-card" id="s7">
+                    <div class="policy-card-head">
+                        <span class="sec-num">07</span>
+                        <h2 class="t-txt" data-pl="Prawa Użytkownika" data-ru="Права пользователя"
+                            data-en="User rights">Prawa Użytkownika</h2>
+                    </div>
+                    <p class="t-txt"
+                        data-pl="Zgodnie z RODO każdemu Użytkownikowi przysługują następujące prawa w odniesieniu do swoich danych osobowych:"
+                        data-ru="В соответствии с RODO / GDPR каждый Пользователь имеет следующие права в отношении своих персональных данных:"
+                        data-en="Under the GDPR / RODO, you have the following rights regarding your personal data:">
+                        Zgodnie z RODO każdemu Użytkownikowi przysługują następujące prawa w odniesieniu do swoich
+                        danych osobowych:
+                    </p>
+                    <ul>
+                        <li class="t-txt" data-pl="prawo dostępu do danych oraz uzyskania ich kopii;"
+                            data-ru="право на доступ к данным и получение их копии;"
+                            data-en="the right to access your data and obtain a copy of it;">prawo dostępu do danych
+                            oraz uzyskania ich kopii;</li>
+                        <li class="t-txt" data-pl="prawo do sprostowania (poprawienia) danych;"
+                            data-ru="право на исправление (уточнение) данных;"
+                            data-en="the right to rectify inaccurate or incomplete data;">prawo do sprostowania
+                            (poprawienia) danych;</li>
+                        <li class="t-txt" data-pl="prawo do usunięcia danych („prawo do bycia zapomnianym”);"
+                            data-ru="право на удаление данных («право быть забытым»);"
+                            data-en="the right to erasure (“right to be forgotten”); ">prawo do usunięcia danych
+                            („prawo do bycia zapomnianym”);</li>
+                        <li class="t-txt" data-pl="prawo do ograniczenia przetwarzania oraz prawo do przenoszenia danych;"
+                            data-ru="право на ограничение обработки и право на переносимость данных;"
+                            data-en="the right to restrict processing and the right to data portability;">prawo do
+                            ograniczenia przetwarzania oraz prawo do przenoszenia danych;</li>
+                        <li class="t-txt"
+                            data-pl="prawo do wniesienia sprzeciwu wobec przetwarzania danych na podstawie prawnie uzasadnionego interesu;"
+                            data-ru="право на возражение против обработки данных на основании законного интереса;"
+                            data-en="the right to object to processing based on legitimate interests;">prawo do
+                            wniesienia sprzeciwu wobec przetwarzania danych na podstawie prawnie uzasadnionego interesu;
+                        </li>
+                        <li class="t-txt"
+                            data-pl="prawo do wniesienia skargi do organu nadzorczego — Prezesa Urzędu Ochrony Danych Osobowych (Prezes UODO)."
+                            data-ru="право подать жалобу в надзорный орган — Председателю Управления по защите персональных данных Польши (Prezes UODO)."
+                            data-en="the right to lodge a complaint with the supervisory authority — the President of the Personal Data Protection Office in Poland (Prezes UODO).">
+                            prawo do wniesienia skargi do organu nadzorczego — Prezesa Urzędu Ochrony Danych Osobowych
+                            (Prezes UODO).</li>
+                    </ul>
+                </article>
+
+                <!-- 8 -->
+                <article class="policy-card" id="s8">
+                    <div class="policy-card-head">
+                        <span class="sec-num">08</span>
+                        <h2 class="t-txt" data-pl="Kontakt i usuwanie danych"
+                            data-ru="Контакты и удаление данных" data-en="Contact and data deletion">Kontakt i usuwanie
+                            danych</h2>
+                    </div>
+                    <p>
+                        <span class="t-txt"
+                            data-pl="W sprawach związanych z ochroną danych osobowych, realizacją przysługujących praw lub żądaniem usunięcia danych prosimy o kontakt mailowy pod adresem "
+                            data-ru="По вопросам, связанным с защитой персональных данных, реализацией ваших прав или запросом на удаление данных, пожалуйста, напишите на электронную почту "
+                            data-en="For any questions regarding personal data protection, exercising your rights, or requesting data deletion, please contact us by email at ">W
+                            sprawach związanych z ochroną danych osobowych, realizacją przysługujących praw lub żądaniem
+                            usunięcia danych prosimy o kontakt mailowy pod adresem </span>
+                        <a href="mailto:outletmiko@gmail.com" class="inline-link">outletmiko@gmail.com</a>
+                        <span class="t-txt" data-pl=" lub telefonicznie: " data-ru=" или по телефону: "
+                            data-en=" or by phone: "> lub telefonicznie: </span>
+                        <a href="tel:+48696526921" class="inline-link">+48 696 526 921</a>.
+                    </p>
+
+                    <div class="callout-deletion">
+                        <div class="callout-deletion-title t-txt"
+                            data-pl="Instrukcja usuwania danych (Meta Data Deletion)"
+                            data-ru="Инструкция по удалению данных (Meta Data Deletion)"
+                            data-en="Meta Data Deletion Instructions">Instrukcja usuwania danych (Meta Data Deletion)
+                        </div>
+                        <p>
+                            <span class="t-txt"
+                                data-pl="Aby złożyć żądanie usunięcia danych powiązanych z naszym serwisem lub aplikacjami Meta (Facebook / Instagram), wyślij wiadomość na adres "
+                                data-ru="Чтобы запросить удаление данных, связанных с нашим сайтом или приложениями Meta (Facebook / Instagram), отправьте письмо на адрес "
+                                data-en="To request deletion of any data associated with our website or Meta (Facebook / Instagram) apps, please send an email to ">Aby
+                                złożyć żądanie usunięcia danych powiązanych z naszym serwisem lub aplikacjami Meta
+                                (Facebook / Instagram), wyślij wiadomość na adres </span>
+                            <a href="mailto:outletmiko@gmail.com?subject=Data%20Deletion%20Request%20-%20paletymix.pro"
+                                class="inline-link">outletmiko@gmail.com</a>
+                            <span class="t-txt"
+                                data-pl=" z dopiskiem „Usunięcie danych / Data Deletion”. Niniejsza procedura spełnia wymogi Meta dotyczące obsługi żądań usunięcia danych użytkowników. Zgłoszenie zostanie rozpatrzone bez zbędnej zwłoki."
+                                data-ru=" с темой «Usunięcie danych / Data Deletion». Данная процедура соответствует требованиям Meta по обработке запросов на удаление данных пользователей. Запрос будет рассмотрен без необоснованной задержки."
+                                data-en=" with the subject “Usunięcie danych / Data Deletion”. This procedure fulfills Meta’s user data deletion request requirements. Requests are processed without undue delay.">
+                                z dopiskiem „Usunięcie danych / Data Deletion”. Niniejsza procedura spełnia wymogi Meta
+                                dotyczące obsługi żądań usunięcia danych użytkowników. Zgłoszenie zostanie rozpatrzone
+                                bez zbędnej zwłoki.</span>
+                        </p>
+                    </div>
+                </article>
+
+                <div class="bottom-actions">
+                    <p class="t-txt"
+                        data-pl="Szukasz palet zwrotów Amazon w hurcie lub detalu?"
+                        data-ru="Ищете паллеты возвратов Amazon оптом или в розницу?"
+                        data-en="Looking for Amazon return pallets wholesale or retail?">Szukasz palet zwrotów Amazon w
+                        hurcie lub detalu?</p>
+                    <div class="btn-group">
+                        <a href="index.html" class="btn-secondary t-txt" data-pl="Strona główna"
+                            data-ru="На главную" data-en="Home page">Strona główna</a>
+                        <a href="index.html#zamow" class="btn-primary t-txt" data-pl="Zapytaj o ofertę"
+                            data-ru="Запросить предложение" data-en="Request offer">Zapytaj o ofertę</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div>
+                <div class="footer-legal">MIKO Wojciech Mikołajczyk · NIP: 8911511229</div>
+                <div>© 2026 AMAZONPALETTY — paletymix.pro</div>
+            </div>
+            <div class="footer-links">
+                <a href="index.html" class="footer-link t-txt" data-pl="← Powrót do strony głównej"
+                    data-ru="← На главную" data-en="← Back to home">← Powrót do strony głównej</a>
+                <a href="oferta-detaliczna.html" class="footer-retail t-txt" data-pl="Oferta detaliczna →"
+                    data-ru="Розничный каталог →" data-en="Retail offer →">Oferta detaliczna →</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const TITLES = {
+                pl: 'Polityka prywatności — AMAZONPALETTY | paletymix.pro',
+                ru: 'Политика конфиденциальности — AMAZONPALETTY | paletymix.pro',
+                en: 'Privacy Policy — AMAZONPALETTY | paletymix.pro'
+            };
+
+            function normalizeLang(lang) {
+                if (!lang) return 'pl';
+                const clean = String(lang).toLowerCase().slice(0, 2);
+                return (clean === 'pl' || clean === 'ru' || clean === 'en') ? clean : 'pl';
+            }
+
+            window.setLang = function (lang) {
+                const selected = normalizeLang(lang);
+                document.documentElement.lang = selected;
+                document.title = TITLES[selected];
+
+                try {
+                    localStorage.setItem('lang', selected);
+                } catch (e) {
+                    // localStorage may be unavailable in restricted browsing modes
+                }
+
+                document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                    const btnLang = btn.getAttribute('data-lang') || btn.textContent.trim().toLowerCase();
+                    btn.classList.toggle('active', btnLang === selected);
+                });
+
+                document.querySelectorAll('[data-' + selected + ']').forEach(function (el) {
+                    const text = el.getAttribute('data-' + selected);
+                    if (text !== null) {
+                        el.textContent = text;
+                    }
+                });
+            };
+
+            window.toggleMenu = function () {
+                const navLinks = document.getElementById('nav-links');
+                const hamburger = document.getElementById('hamburger');
+                const isOpen = navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active', isOpen);
+                hamburger.setAttribute('aria-expanded', String(isOpen));
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            };
+
+            window.closeMenu = function () {
+                const navLinks = document.getElementById('nav-links');
+                const hamburger = document.getElementById('hamburger');
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            };
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    window.closeMenu();
+                }
+            });
+
+            // Initialize language from ?lang= query param, localStorage, or default 'pl'
+            let initialLang = 'pl';
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = params.get('lang');
+                if (queryLang) {
+                    initialLang = queryLang;
+                } else {
+                    const savedLang = localStorage.getItem('lang');
+                    if (savedLang) {
+                        initialLang = savedLang;
+                    }
+                }
+            } catch (e) {
+                initialLang = 'pl';
+            }
+
+            window.setLang(initialLang);
+        })();
+    </script>
+
+</body>
+
+</html>
